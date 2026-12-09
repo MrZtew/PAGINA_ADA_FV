@@ -1,0 +1,61 @@
+source_key,canonical_variable,role,alias_of,json_type,unit_hint,status,note
+Carga,charge_state,alias,charge_state,int,,alias-duplicado,Enum sin diccionario
+Chg_P,charge_w,alias,charge_w,int,W,alias-duplicado,Campo sin diccionario
+Estado,machine_state,alias,machine_state,int,,alias-duplicado,Enum sin diccionario
+Grid_Hz,grid_hz,alias,grid_hz,float,Hz,alias-duplicado,Cero ambiguo en operación off-grid
+Grid_I,grid_a,alias,grid_a,float,A,alias-duplicado,Cero ambiguo en operación off-grid
+Grid_V,grid_v,alias,grid_v,float,V,alias-duplicado,Cero ambiguo en operación off-grid
+Ibat,bat_a,alias,bat_a,float,,alias-duplicado,Signo no documentado; no inferir carga/descarga
+Inv_Hz,inv_hz,alias,inv_hz,float,Hz,alias-duplicado,
+Inv_I,inv_a,alias,inv_a,float,A,alias-duplicado,
+Inv_V,inv_v,alias,inv_v,float,V,alias-duplicado,
+Load_I,load_a,alias,load_a,float,A,alias-duplicado,
+Load_P,load_w,alias,load_w,int,W,alias-duplicado,
+Load_PF,load_pf,alias,load_pf,float,ratio,alias-duplicado,Inconsistente con Load_P/Load_VA; no usar como factor de potencia
+Load_Pct,Load_Pct,canonical,,int,%,canonico-provisional,
+Load_VA,load_va,alias,load_va,int,,alias-duplicado,
+Load_hoy,load_kwh_today,alias,load_kwh_today,float,kWh,alias-duplicado,
+PV1_I,pv1_a,alias,pv1_a,float,A,alias-duplicado,
+PV1_P,pv1_w,alias,pv1_w,int,W,alias-duplicado,
+PV1_V,pv1_v,alias,pv1_v,float,V,alias-duplicado,
+PV2_V,PV2_V,canonical,,float,V,canonico-provisional,Sin alias snake_case
+PV_P,pv_w,alias,pv_w,int,W,alias-duplicado,
+PV_hoy,pv_kwh_today,alias,pv_kwh_today,float,kWh,alias-duplicado,Contador diario; zona de reinicio desconocida
+SOC,bat_soc,alias,bat_soc,int,%,alias-duplicado,
+T_Amb,t_amb_c,alias,t_amb_c,float,°C,alias-duplicado,Temperatura ambiente declarada
+T_DCAC,t_dcac_c,alias,t_dcac_c,float,°C,alias-duplicado,
+T_DCDC,t_dcdc_c,alias,t_dcdc_c,float,°C,alias-duplicado,
+T_Trafo,t_trafo_c,alias,t_trafo_c,float,°C,alias-duplicado,
+Tbat,bat_temp_c,alias,bat_temp_c,float,,alias-duplicado,Cero ambiguo; no interpretar como 0 °C
+Vbat,bat_v,alias,bat_v,float,,alias-duplicado,
+ac_out_w,ac_out_w,canonical,,int,W,canonico-provisional,Parece derivado de Load_P
+banco_id,banco_id,metadata,,str,,confirmado,
+bat_a,bat_a,canonical,,float,A,canonico-provisional,
+bat_out_w,bat_out_w,canonical,,float,W,canonico-provisional,Magnitud observada ≈ abs(Vbat×Ibat); no indica dirección
+bat_soc,bat_soc,canonical,,int,%,canonico-provisional,
+bat_temp_c,bat_temp_c,canonical,,float,°C,canonico-provisional,
+bat_v,bat_v,canonical,,float,V,canonico-provisional,
+charge_state,charge_state,canonical,,int,,canonico-provisional,
+charge_w,charge_w,canonical,,int,W,canonico-provisional,
+grid_a,grid_a,canonical,,float,A,canonico-provisional,
+grid_hz,grid_hz,canonical,,float,Hz,canonico-provisional,
+grid_v,grid_v,canonical,,float,V,canonico-provisional,
+inv_a,inv_a,canonical,,float,A,canonico-provisional,
+inv_hz,inv_hz,canonical,,float,Hz,canonico-provisional,
+inv_v,inv_v,canonical,,float,V,canonico-provisional,
+load_a,load_a,canonical,,float,A,canonico-provisional,
+load_kwh_today,load_kwh_today,canonical,,float,kWh,canonico-provisional,
+load_pf,load_pf,canonical,,float,ratio,canonico-provisional,
+load_va,load_va,canonical,,int,,canonico-provisional,
+load_w,load_w,canonical,,int,W,canonico-provisional,
+machine_state,machine_state,canonical,,int,,canonico-provisional,
+pv1_a,pv1_a,canonical,,float,A,canonico-provisional,
+pv1_v,pv1_v,canonical,,float,V,canonico-provisional,
+pv1_w,pv1_w,canonical,,int,W,canonico-provisional,
+pv_kwh_today,pv_kwh_today,canonical,,float,kWh,canonico-provisional,
+pv_w,pv_w,canonical,,int,W,canonico-provisional,Parece derivado de PV_P
+t_amb_c,t_amb_c,canonical,,float,°C,canonico-provisional,
+t_dcac_c,t_dcac_c,canonical,,float,°C,canonico-provisional,
+t_dcdc_c,t_dcdc_c,canonical,,float,°C,canonico-provisional,
+t_trafo_c,t_trafo_c,canonical,,float,°C,canonico-provisional,
+timestamp,timestamp,metadata,,int,ms epoch,confirmado,

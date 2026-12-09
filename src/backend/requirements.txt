@@ -1,0 +1,4 @@
+# Pinned exact versions (G-3): review SPDX and digests before changing.
+Django==6.1.4
+djangorestframework==3.18.3
+psycopg[binary]==3.3.10

@@ -1,0 +1,27 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+
+# Django
+*.log
+local_settings.py
+media/
+staticfiles/
+
+# Environment and secrets
+.env
+.env.*
+!.env.example
+
+# Untrusted reference material: never uploaded (DEC-017)
+referencias/usb-prototipo/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/

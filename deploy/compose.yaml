@@ -1,0 +1,21 @@
+name: adafv
+
+services:
+  db:
+    image: timescale/timescaledb:2.32.2-pg17@sha256:844aeb5302947ea03687b2d36e385632095b1aaf5c13ecea5380b25856ea33bc
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-adafv}
+      POSTGRES_USER: ${POSTGRES_USER:-adafv}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?definí POSTGRES_PASSWORD}
+    ports:
+      - "127.0.0.1:5432:5432"
+    volumes:
+      - db-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER:-adafv} -d $${POSTGRES_DB:-adafv}"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+volumes:
+  db-data:

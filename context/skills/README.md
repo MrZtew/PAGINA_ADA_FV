@@ -98,7 +98,7 @@ Mapeo entre cada contrato de `docs/contratos/` y las skills útiles para impleme
 
 | Contrato | Qué se implementa | Skill o colección candidata | Licencia | Estado |
 |---|---|---|---|---|
-| 00 · Semántica base | Esquemas JSON, unidades, ausencia, calidad y versionado | `api-contract-sentinel` (`jovd83`); `codebase-design` (ya instalada) | Sin verificar / MIT | Evaluar al fijar el esquema |
+| 00 · Semántica base | Esquemas JSON, unidades, ausencia, calidad y versionado | `api-contract-sentinel` (`jovd83`); `codebase-design` (ya instalada) | Sin licencia declarada (no copiar) / MIT | Evaluar solo si publica licencia |
 | 01 · Telemetría y eventos | Sobre, ventanas, heartbeat y fixtures de validación | `pytest-skill` (`LambdaTest/agent-skills`); `domain-modeling` (`mattpocock/skills`, MIT) | MIT | Al escribir las pruebas |
 | 02 · MQTT/Mosquitto | Broker, ACL, TLS, colas, persistencia y backup | `mosquitto` (`magnus919/agent-skills`) | MIT | Evaluar al desplegar el broker |
 | 03 · Disponibilidad y frescura | Reglas de frescura, estados y proyecciones | `codebase-design`; skill propia `mqtt-ingestion-operations` | MIT | Escribir la propia con experiencia real |
@@ -107,6 +107,8 @@ Mapeo entre cada contrato de `docs/contratos/` y las skills útiles para impleme
 | Transversal | Datasheets y documentación | `pdf` (instalada); `cognitive-doc-design` (harness) | Apache 2.0 | Instalada |
 
 No instalar una skill por contrato sin revisar su `SKILL.md`, scripts y dependencias. Las skills orientan; los contratos y las pruebas verifican.
+
+**Instaladas en `context/skills/` (2026-12-08):** `api-contract-test`, `code-review`, `codebase-design`, `deslop`, `django`, `domain-modeling`, `grill-me`, `grilling`, `improve-codebase-architecture`, `mosquitto`, `pdf` y `pytest-skill`. Cada una conserva su licencia. Las demás filas siguen como candidatas.
 
 ## Regla de no duplicación
 

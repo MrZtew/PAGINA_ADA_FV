@@ -6,10 +6,13 @@
 
 ## Respuesta corta
 
-**No adoptar TimescaleDB por defecto.** PostgreSQL ya está aprobado y el volumen actual propuesto no demuestra necesidad de una extensión. Mantener PostgreSQL simple como línea base y reconsiderar:
+La evaluación original concluyó **no adoptar TimescaleDB por defecto**. PostgreSQL ya está aprobado y el volumen propuesto no demostraba necesidad de una extensión. Esa conclusión quedó como evidencia histórica: `DEC-009` adoptó la extensión después.
 
-- **TimescaleDB Apache 2 Edition** solo si hypertables/chunks supera una comparación medible y sus funciones disponibles bastan.
-- **TimescaleDB Community Edition** con la Timescale License (TSL) aceptada por el responsable (DEC-027). Gratuidad en self-hosting no equivale a open source OSI.
+Estado actual:
+
+- **TimescaleDB Community (TSL)** es la edición adoptada. La TSL está aceptada por el responsable (`DEC-027`).
+- **TimescaleDB Apache 2** queda como alternativa si se mide que sus funciones bastan.
+- **PostgreSQL simple** se mantiene como línea base de comparación y de diseño.
 
 Esta es una evaluación arquitectónica, no asesoría legal.
 
@@ -93,7 +96,7 @@ Una clave como `(bank_id, metric_id, minute_start)` podría ser compatible con u
 
 ## Operación self-hosted y Docker
 
-Si se adopta, la Universidad sigue siendo responsable de:
+Si se usa, la Universidad sigue siendo responsable de:
 
 - Volumen persistente, recursos, monitoreo y trabajos en segundo plano.
 - Fijación de versiones y actualización de la extensión en cada base.
@@ -131,8 +134,8 @@ Un volumen Docker no es un backup. La documentación contempla `pg_dump`/`pg_res
 1. **Diseñar contratos y dominio independientes de TimescaleDB.** Ningún payload MQTT, API o métrica debe depender de tipos o funciones de la extensión.
 2. **Usar PostgreSQL simple como referencia de diseño y benchmark.** Comenzar con claves naturales, índices y tablas resumen o vistas materializadas si bastan.
 3. **No añadir particionamiento por anticipado.** PostgreSQL documenta que sus beneficios suelen aparecer en tablas muy grandes; la medida real depende del workload.
-4. **Evaluar Apache 2 solo ante evidencia de necesidad.** No asumir que Community está disponible bajo la política del proyecto.
-5. **La licencia de Community ya está aceptada (DEC-027);** la gratuidad no era la que cerraba la decisión.
+4. **Mantener Apache 2 como alternativa evaluada.** Compararla solo ante evidencia de necesidad.
+5. **Aceptar la licencia de Community.** Ya está aceptada (`DEC-027`); la gratuidad no era la que cerraba la decisión.
 
 ## Experimento mínimo antes de reconsiderar
 
@@ -158,12 +161,13 @@ Se elige la alternativa más simple que cumpla los objetivos predeclarados de co
 
 ## Preguntas todavía abiertas
 
-- ¿La política exige licencias OSI estrictas o solamente uso gratuito y self-hosted?
 - ¿Cuál será la tasa real después de decidir agregación/adaptación?
 - ¿Modelo ancho por banco o métricas normalizadas, y qué índices necesita?
 - ¿Qué consultas dominarán y qué latencia se considera aceptable?
 - ¿Qué recursos y sistema de backup ofrece el servidor universitario?
 - ¿Qué RTO/RPO y retención exige el proyecto?
+
+La política de licencias ya está resuelta: proyecto en dominio público (`DEC-025`) y TSL de la base aceptada (`DEC-027`).
 
 ## Fuentes primarias
 

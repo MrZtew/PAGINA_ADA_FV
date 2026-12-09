@@ -2,7 +2,7 @@
 
 > **Estado: registro propuesto para el constructor; no corrige datos ni ejecuta migración.** Organiza defectos confirmados, hipótesis, vacíos y malas prácticas observadas en el placeholder. Cada ítem indica la regla que debe impedir su propagación a PostgreSQL y a la ingesta.
 >
-> **No acredita**: que todos los problemas estén descubiertos, que los datos de Firebase sean representativos de todos los bancos, ni que la corrección de reglas esté implementada.
+> **No acredita** que todos los problemas estén descubiertos, que los datos de Firebase sean representativos de todos los bancos ni que la corrección de reglas esté implementada.
 
 ## 1. Uso y vocabulario
 

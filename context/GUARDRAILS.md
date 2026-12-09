@@ -20,8 +20,8 @@ Tipos: **P** preventivo, **D** detectivo, **H** aprobación humana.
 | Capa | Estado actual |
 |---|---|
 | Sandbox de sistema de archivos/proceso | Depende del entorno; no configurado ni verificado por este documento. |
-| Credenciales y secretos | Sin repositorio remoto todavía; no se han distribuido credenciales a agentes. |
-| Reglas de GitHub (ramas, CODEOWNERS, CI, entornos) | **No habilitadas:** el repositorio aún no existe. |
+| Credenciales y secretos | El repositorio remoto es privado institucional (`DEC-030`); no se han distribuido credenciales a agentes. |
+| Reglas de GitHub (ramas, CODEOWNERS, CI, entornos) | **No habilitadas:** el repositorio existe, pero sus protecciones siguen pendientes. |
 | Broker MQTT (ACL/TLS) | **No habilitado:** Mosquitto está decidido pero no desplegado; HiveMQ es placeholder. |
 | PostgreSQL y roles | **No habilitado:** decidido, no desplegado. |
 | Ruta de escritura a dispositivos | **No existe por arquitectura** (DEC-008). |
@@ -60,7 +60,7 @@ Para que un agente (de cualquier modelo) **no pueda saltarse** un guardrail olvi
 2. **Capa 2 — Puerta de control en GitHub (`G1`, `G2`, `G3`) sin bloquear la operación del agente:**
    - **Operación permitida en GitHub:** cuando la tarea lo autoriza, el agente **sí puede** crear ramas, hacer `push`, abrir y actualizar PRs, gestionar issues/workflows y administrar el flujo ordinario en GitHub. Los hooks locales (`pre-commit`) son solo aviso rápido; la puerta real vive en el servidor de GitHub.
    - **Rulesets en `main`:** prohíben `force-push` destructivo y borrado de `main`, y exigen que todo PR hacia `main` pase los checks de CI sobre el **SHA exacto** del último commit (invalidando aprobaciones obsoletas tras nuevos pushes). Si un PR falla un check, el agente puede corregirlo y volver a empujar en su rama sin trabas administrativas.
-   - **`CODEOWNERS` en rutas críticas:** las rutas sensibles (`.github/workflows/`, `CODEOWNERS`, reglas de linter/AST, `GUARDRAILS.md`, `docs/contratos/`, `docs/seguridad/`, `docker/` y migraciones) exigen revisión humana competente (`Q-017`) antes del merge a `main`; un agente no autoaprueba cambios críticos (§4).
+   - **`CODEOWNERS` en rutas críticas:** las rutas sensibles (`.github/workflows/`, `CODEOWNERS`, reglas de linter/AST, `context/GUARDRAILS.md`, `context/docs/contratos/`, `context/docs/seguridad/`, `deploy/` y migraciones) exigen revisión humana competente antes del merge a `main`. Los aprobadores son los 2 responsables (`DEC-026`); un agente no autoaprueba cambios críticos (§4).
    - **Push Protection / Secret Scanning:** bloquea en el servidor de GitHub cualquier push con credenciales o secretos (`DEC-017`), sin impedir pushes limpios.
 3. **Capa 3 — Aislamiento de ejecución y credenciales:**
    - Los agentes operan con permisos mínimos (sin tokens de release/servidor, sin SSH a producción, sin credenciales de broker/BD reales y sin acceso físico a campo `DEC-008`).
@@ -70,7 +70,7 @@ Para que un agente (de cualquier modelo) **no pueda saltarse** un guardrail olvi
    - **PostgreSQL (`M-04`):** roles separados (`ingesta` no borra históricos; `api` solo hace `SELECT` sobre proyecciones `M-06`).
    - **Proxy HTTP (`06-ciberseguridad-pagina-web.md`):** impone `HSTS`, `CSP`, `CORS` allowlist y `rate limit` aunque el frontend falle.
 
-> **Regla de oro anti-evasión:** un agente **nunca** puede editar `.github/workflows/`, `CODEOWNERS`, la configuración del linter/AST ni `GUARDRAILS.md` para desactivar, comentar (`eslint-disable` / `# noqa` sin justificación aprobada) o relajar un bloqueo. Toda excepción sigue §5.
+> **Regla de oro anti-evasión:** un agente **nunca** puede editar `.github/workflows/`, `CODEOWNERS`, la configuración del linter/AST ni `context/GUARDRAILS.md` para desactivar, comentar (`eslint-disable` / `# noqa` sin justificación aprobada) o relajar un bloqueo. Toda excepción sigue §5.
 
 ## 4. Clases de cambio con aprobación humana
 
@@ -114,4 +114,4 @@ Hasta entonces se reporta como **especificado**. La ausencia de incidentes no es
 
 ## 8. Mantenimiento
 
-Actualizar este documento cuando un control se habilite, falle o cambie de propietario. No marcar ninguno como implementado sin la evidencia de la sección 6. Las referencias primarias están en [mecanismos de control](docs/investigacion/mecanismos-de-control.md).
+Actualizá este documento cuando un control se habilite, falle o cambie de propietario. No marques ninguno como implementado sin la evidencia de la sección 6. Las referencias primarias están en [mecanismos de control](docs/investigacion/mecanismos-de-control.md).

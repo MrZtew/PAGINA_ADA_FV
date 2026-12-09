@@ -65,7 +65,7 @@ Reglas:
 - **T-05:** Un timestamp implausible se conserva, se marca y se somete a la política de calidad/cuarentena. NO DEBE corregirse en silencio.
 - **T-06:** Orden por tiempo de observación no equivale a orden de llegada; no existe orden global garantizado.
 
-Representación de cable, precisión y comportamiento ante un reloj sin sincronizar quedan **abiertos** (Q-004, Q-005, OPEN-005).
+La representación de cable, la precisión y el comportamiento ante un reloj sin sincronizar quedan **abiertos** (Q-004, Q-005, OPEN-005).
 
 ## 5. Valores, unidades y signos
 
@@ -123,7 +123,9 @@ Los nombres siguientes son **conceptuales**, no un esquema final:
 - tamaño máximo, codificación y versión de esquema;
 - error o motivo de rechazo, si corresponde.
 
-Campos obligatorios, nombres, tipos de cable y estructura del sobre pertenecen a [01 · Telemetría](01-telemetria.md) y [02 · MQTT](02-mqtt.md) (línea base normativa aprobada por `DEC-024`, con JSON definitivo aún abierto por `DEC-018`). Para integridad y autenticidad v1 (`DEC-022`, `G-6`), se exige transporte TLS + credencial única por dispositivo + vínculo identidad-tema + `payload_sha256` en ingesta + deduplicación por `boot_id`/`sequence`, dejando firma/HMAC de aplicación diferida a fase posterior con riesgo residual registrado.
+Los campos obligatorios, nombres, tipos de cable y estructura del sobre pertenecen a [01 · Telemetría](01-telemetria.md) y [02 · MQTT](02-mqtt.md). Ambos tienen línea base aprobada por `DEC-024`, con el JSON definitivo aún abierto por `DEC-018`.
+
+Para integridad y autenticidad v1 (`DEC-022`, `G-6`), se exige transporte TLS, credencial única por dispositivo, vínculo identidad-tema, `payload_sha256` en ingesta y deduplicación por `boot_id`/`sequence`. La firma/HMAC de aplicación queda diferida a fase posterior con riesgo residual registrado.
 
 ## 9. Admisión y errores
 

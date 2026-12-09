@@ -93,11 +93,11 @@ Todo lo siguiente describe capacidades de la documentación estable de pvlib **[
 
 ### 5.3 Comparación con referencia local
 
-- Utilizar observaciones **coincidentes** de piranómetro para **GHI** y, cuando corresponda al modelo, **POA**, después de calibración, limpieza, alineación y control temporal **[I]**.
-- Comparar primero en el intervalo nativo armonizado: **MAE, RMSE, sesgo con signo y MBE**, además de residuos frente a irradiancia, temperatura, hora, estación y una línea base explícita **[D/I, S10]**.
-- Integrar energía y solo después calcular errores y sesgos diarios, mensuales y anuales; acompañarlos de conteos y cobertura **[I]**.
-- Estimar incertidumbre con método y supuestos declarados, separando aporte de referencia, muestreo/cobertura, fuente externa y modelo cuando sea posible. No presentar un intervalo *bootstrap* como si incluyera automáticamente todos esos componentes **[I]**.
-- Definir clase, calibración y trazabilidad del sensor antes de cualquier afirmación de cumplimiento. No se verificaron umbrales universales de error ni una definición obligatoria de intervalos sin restricciones **[NV]**.
+- Utilizá observaciones **coincidentes** de piranómetro para **GHI** y, cuando corresponda al modelo, **POA**, después de calibración, limpieza, alineación y control temporal **[I]**.
+- Compará primero en el intervalo nativo armonizado: **MAE, RMSE, sesgo con signo y MBE**, además de residuos frente a irradiancia, temperatura, hora, estación y una línea base explícita **[D/I, S10]**.
+- Integrá energía y solo después calculá errores y sesgos diarios, mensuales y anuales; acompañalos de conteos y cobertura **[I]**.
+- Estimá incertidumbre con método y supuestos declarados, separando aporte de referencia, muestreo/cobertura, fuente externa y modelo cuando sea posible. No presentes un intervalo *bootstrap* como si incluyera automáticamente todos esos componentes **[I]**.
+- Definí clase, calibración y trazabilidad del sensor antes de cualquier afirmación de cumplimiento. No se verificaron umbrales universales de error ni una definición obligatoria de intervalos sin restricciones **[NV]**.
 
 ### 5.4 Resultados que permitirían decidir
 

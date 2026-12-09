@@ -4,9 +4,11 @@
 
 ## Propósito y frontera
 
-Adquirir observaciones eléctricas, ambientales y de salud de instalaciones heterogéneas, conservar su significado y prepararlas para transporte. La capa comprende equipos de campo, sensores, interfaces, perfiles de dispositivo, adquisición local y persistencia temporal; no incluye análisis, presentación ni control automático.
+La capa adquiere observaciones eléctricas, ambientales y de salud de instalaciones heterogéneas. Conserva su significado y las prepara para transporte.
 
-La programación de dispositivos es una actividad **humana, física y presencial**. Los agentes no tienen acceso físico ni canal remoto de escritura: trabajan únicamente con telemetría y estado recibidos a través de Mosquitto.
+Comprende equipos de campo, sensores, interfaces, perfiles de dispositivo, adquisición local y persistencia temporal. No incluye análisis, presentación ni control automático.
+
+La programación de dispositivos es una actividad **humana, física y presencial**. Los agentes no tienen acceso físico ni canal remoto de escritura. Trabajan únicamente con telemetría y estado recibidos a través de Mosquitto.
 
 ## Evidencia del prototipo actual
 
@@ -16,7 +18,7 @@ La programación de dispositivos es una actividad **humana, física y presencial
 | [Firmware y material de referencia](../../../referencias/README.md) | Copia local íntegra del firmware **prototipo, no definitivo**. | Contenido no analizado ni aprobado para reutilización; HiveMQ/Firebase pertenecen al camino provisional. |
 | [Relevamiento del equipo](../03-relevamiento-inicial.md) | ESP32, WiFi y adaptación física por banco; AP cercano conectado por cable a la LAN universitaria; varios bancos y equipos distintos. | Faltan inventario, modelo de hardware, consumo medido, conectividad medida y firmware final. No se usa internet satelital para telemetría. |
 
-Los contadores `modbus_ok`/`modbus_fail` evidencian campos de salud en la muestra, no un mapa Modbus conocido. **RS-485 y Modbus son condicionales a las interfaces de cada equipo**, no una obligación universal.
+Los contadores `modbus_ok`/`modbus_fail` evidencian campos de salud en la muestra. No evidencian un mapa Modbus conocido. **RS-485 y Modbus son condicionales a las interfaces de cada equipo**, no una obligación universal.
 
 ## Base común ya clara
 
@@ -42,11 +44,11 @@ La estructura común es una intención aprobada, no un esquema JSON ya aprobado.
 | SD para conservar y reenviar datos | Posibilidad **planificada**, protocolo **pendiente** | No presupone SD obligatoria ni resuelve orden, corrupción, desgaste, overflow o seguridad. |
 | Heartbeat periódico | Necesidad semántica **delimitada** | Su cadencia y relación con disponibilidad siguen abiertas; no sustituye telemetría ni salud del bus. |
 
-Las alternativas y riesgos están desarrollados en [adquisición y transmisión](../investigacion/adquisicion-y-transmision.md); este mapa no repite su catálogo de experimentos.
+Las alternativas y riesgos están desarrollados en [adquisición y transmisión](../investigacion/adquisicion-y-transmision.md). Este mapa no repite su catálogo de experimentos.
 
 ## Porciones construibles y precondiciones
 
-«Construible» identifica trabajo acotado que puede prepararse, no autorización para programar o desplegar ahora.
+«Construible» identifica trabajo acotado que puede prepararse. No es autorización para programar o desplegar ahora.
 
 | Porción | Estado | Precondiciones mínimas |
 |---|---|---|
@@ -60,7 +62,7 @@ Las alternativas y riesgos están desarrollados en [adquisición y transmisión]
 
 - **Campos y equipos (Q-003, Q-005, Q-006, Q-018):** significado, procedencia, perfiles, aliases y capacidad objetivo.
 - **Tiempo (Q-004, Q-005):** RTC/NTP, deriva, reinicio diario, comportamiento sin Internet y correlación entre bancos.
-- **Unidades y signos:** sufijos, escalas, polaridad de batería, factor de potencia y contadores; no derivarlos solo de nombres o muestras aisladas.
+- **Unidades y signos:** sufijos, escalas, polaridad de batería, factor de potencia y contadores. No se derivan solo de nombres o muestras aisladas.
 - **Adquisición (Q-012):** frecuencia de lectura, agregación, envío, heartbeat y eventos por señal.
 - **Recuperación (Q-007, Q-009, Q-013):** secuencia, reenvíos, duplicados, eventos durables y protocolo SD.
 - **Seguridad y acceso (Q-001):** minimización de datos, credenciales y clasificación antes de ampliar captura.

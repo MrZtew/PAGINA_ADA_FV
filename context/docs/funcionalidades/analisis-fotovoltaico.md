@@ -83,18 +83,18 @@ Los roles deben separar lectura de resultados, ejecución exploratoria autorizad
 | `loading` | Ejecución o consulta externa en curso; no publica agregados parciales como finales y conserva identificador de ejecución. |
 | `empty` | No hay observaciones o referencia aplicable en la ventana; informa qué entrada falta y no produce cero de generación ni indicador. |
 | `stale` | Recurso externo, telemetría o metadatos superaron su frescura; cualquier resultado previo conserva fecha y queda etiquetado, sin presentarse como actual. |
-| `offline` | Proveedor, almacenamiento o dependencia de cálculo no alcanzable; no sustituye otra fuente ni rellena silenciosamente y distingue fallo externo del estado físico del banco. |
+| `offline` | Proveedor, almacenamiento o dependencia de cálculo no alcanzable; no sustituye otra fuente ni rellena silenciosamente, y distingue fallo externo del estado físico del banco. |
 | `error` | Entrada incompatible, unidad/signo ambiguo, modelo fallido o validación incumplida; detiene las salidas afectadas y conserva motivo/linaje. |
 | `forbidden` | Niega datos, ejecución o publicación no autorizados sin filtrar series, ubicación, parámetros protegidos ni existencia de resultados. |
 
 ## Fallos y recuperación
 
-- **Fuente externa no disponible o revisada:** conservar consulta y respuesta originales, marcar dependencia `offline`/dato `stale` y reintentar de forma acotada. Una reposición crea una ejecución reconciliada; no reescribe resultados sin linaje.
-- **Entrada obligatoria ausente:** rechazar el cálculo afectado; no aceptar defaults silenciosos de 20 °C, 0 m/s o pérdidas predeterminadas. Si se exploran supuestos, deben solicitarse y reportarse explícitamente.
-- **Huecos, duplicados o desfases:** deduplicar, armonizar etiquetas temporales y aplicar reglas versionadas de cobertura/exclusión. Reprocesar las ventanas afectadas sin interpolación oculta ni doble integración.
-- **Cambio de equipo/configuración:** dividir vigencias y evaluar compatibilidad; no calibrar una historia heterogénea como si fuera estable.
-- **Calibración insuficiente o prueba fallida:** conservar resultado negativo, parámetros y residuos; no reajustar con la partición de prueba ni elegir proveedor retrospectivamente por mejor error.
-- **Reintento tras fallo:** reanudar desde artefactos persistentes con identidad de ejecución; mismo resultado lógico bajo mismas entradas/versiones, o nueva revisión claramente vinculada.
+- **Fuente externa no disponible o revisada:** conservá consulta y respuesta originales, marcá dependencia `offline`/dato `stale` y reintentá de forma acotada. Una reposición crea una ejecución reconciliada; no reescribe resultados sin linaje.
+- **Entrada obligatoria ausente:** rechazá el cálculo afectado; no aceptes defaults silenciosos de 20 °C, 0 m/s o pérdidas predeterminadas. Si se exploran supuestos, deben solicitarse y reportarse explícitamente.
+- **Huecos, duplicados o desfases:** deduplicá, armonizá etiquetas temporales y aplicá reglas versionadas de cobertura/exclusión. Reprocesá las ventanas afectadas sin interpolación oculta ni doble integración.
+- **Cambio de equipo/configuración:** dividí vigencias y evaluá compatibilidad; no calibres una historia heterogénea como si fuera estable.
+- **Calibración insuficiente o prueba fallida:** conservá el resultado negativo, los parámetros y los residuos. No reajustes con la partición de prueba ni elijas proveedor retrospectivamente por mejor error.
+- **Reintento tras fallo:** reanudá desde artefactos persistentes con identidad de ejecución. Obtené el mismo resultado lógico bajo las mismas entradas/versiones, o una revisión nueva claramente vinculada.
 
 ## Escenarios de aceptación
 
@@ -103,13 +103,13 @@ Los roles deben separar lectura de resultados, ejecución exploratoria autorizad
 3. **Entrada ausente:** dado un candidato que requiere temperatura y no la recibe, cuando se ejecuta bajo contrato estricto, entonces falla de forma explícita en vez de adoptar 20 °C silenciosamente.
 4. **Partición temporal:** dados periodos de calibración y prueba predeclarados, cuando se evalúa, entonces la prueba no intervino en ajuste/selección y se reportan cobertura, errores e incertidumbre por separado.
 5. **Indicador no validado:** dada una solicitud de PR/IAPF/FCSD/FCA sin ecuación aprobada, cuando se procesa, entonces no se publica un número operativo ni una alerta.
-6. **Proveedor no seleccionado:** dadas varias fuentes candidatas, cuando se comparan, entonces se armonizan variable, resolución, ventana y versión y ninguna se declara seleccionada por un único mejor resultado.
+6. **Proveedor no seleccionado:** dadas varias fuentes candidatas, cuando se comparan, entonces se armonizan variable, resolución, ventana y versión, y ninguna se declara seleccionada por un único mejor resultado.
 7. **Campaña corta:** dados días o semanas de datos, cuando se solicita degradación, entonces se rechaza esa conclusión; como máximo se documenta variabilidad del periodo sin tasa de degradación.
 8. **Dato tardío:** dado un agregado provisional reconciliado, cuando llega una entrada tardía, entonces se genera linaje nuevo y no se duplica energía ni se oculta la revisión.
 
 ## Telemetría y evidencia requeridas
 
-Registrar por ejecución, sin secretos: entradas esperadas/recibidas/usadas, cobertura y huecos, exclusiones por regla, duplicados, latencia/frescura de fuentes, versión y duración, fallos por etapa, residuos y métricas de calibración/prueba, incertidumbre y reconciliaciones. Conservar consultas y fechas de acceso, atribución/licencia, parámetros, geometría y bitácoras de referencia/mantenimiento.
+Registrá por ejecución, sin secretos: entradas esperadas/recibidas/usadas, cobertura y huecos, exclusiones por regla, duplicados, latencia/frescura de fuentes, versión y duración, fallos por etapa, residuos y métricas de calibración/prueba, incertidumbre y reconciliaciones. Conservá consultas y fechas de acceso, atribución/licencia, parámetros, geometría y bitácoras de referencia/mantenimiento.
 
 La evidencia de aprobación debe incluir diagramas y perfiles por banco, series eléctricas/meteorológicas sincronizadas, referencia local calibrada, metadatos FV, protocolo congelado, casos con eventos conocidos y revisión humana de ecuaciones. Actualmente esa validación no existe.
 
@@ -117,7 +117,7 @@ La evidencia de aprobación debe incluir diagramas y perfiles por banco, series 
 
 - **Q-003–Q-007:** diccionario, tiempo, procedencia, perfiles y deduplicación antes de cualquier cálculo.
 - **Q-011/Q-012/Q-014:** retención/cobertura, muestreo y latencia adecuados al caso de uso.
-- **Q-017:** aprobadores de ecuaciones, validación y publicación.
+- **Q-017:** aprobadores de ecuaciones, validación y publicación (resuelta por `DEC-026`).
 - **Decisiones de la investigación solar:** proveedor/producto, modelo, referencia local, aceptación e idoneidad de RdTools permanecen pendientes.
 - **Definiciones funcionales:** M1/M2/M3 y PR/IAPF/FCSD/FCA requieren aprobación explícita; ninguna precisión `<10 %` está adoptada.
 

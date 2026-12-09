@@ -81,7 +81,9 @@ Retained, LWT o heartbeat son señales auxiliares para evaluar comunicación, no
 
 ## 5. Estado del productor
 
-PUEDE informar: uptime, causa de reinicio, estado de red, RSSI, memoria libre, contadores de éxito/fallo por rama y versión de firmware. Cada campo tiene semántica propia; un `online=true` NO implica telemetría fresca. Cero y valores por defecto son ambiguos hasta que el firmware los defina. Los campos de red (IP, MAC, SSID, identificadores de AP y RSSI) y la ubicación exacta de los bancos son internos: NO DEBEN aparecer en proyecciones públicas ni en la API de lectura sin aprobación explícita por campo y audiencia (SEC-012).
+PUEDE informar: uptime, causa de reinicio, estado de red, RSSI, memoria libre, contadores de éxito/fallo por rama y versión de firmware. Cada campo tiene semántica propia; un `online=true` NO implica telemetría fresca. Cero y valores por defecto son ambiguos hasta que el firmware los defina.
+
+Los campos de red (IP, MAC, SSID, identificadores de AP y RSSI) y la ubicación exacta de los bancos son internos: NO DEBEN aparecer en proyecciones públicas ni en la API de lectura sin aprobación explícita por campo y audiencia (SEC-012).
 
 ## 6. Eventos
 

@@ -1,6 +1,6 @@
 # Contrato de disponibilidad, estado y frescura
 
-> **Estado: línea base normativa aprobada por DEC-024 (2026-12-08); no implementado.** Consume [semántica base](00-semantica-base.md) y [telemetría](01-telemetria.md). El indicador público de disponibilidad sigue **diferido** (`OPEN-008`) y la integración institucional externa permanece bloqueada hasta contar con su contrato/API (`G-4`, `DEC-012`); este contrato conserva los datos y separaciones necesarias para decidirlos después.
+> **Estado: línea base normativa aprobada por DEC-024 (2026-12-08); no implementado.** Consume [semántica base](00-semantica-base.md) y [telemetría](01-telemetria.md). El indicador público de disponibilidad sigue **diferido** (`OPEN-008`). La integración institucional externa permanece bloqueada hasta contar con su contrato/API (`G-4`, `DEC-012`). Este contrato conserva los datos y separaciones necesarios para decidirlos después.
 
 ## 1. Principio
 

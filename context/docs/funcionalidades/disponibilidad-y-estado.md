@@ -4,7 +4,7 @@
 
 ## Usuario y problema
 
-Personas operadoras y técnicas necesitan saber si la información es reciente, si hay evidencia del funcionamiento de dispositivos/equipos y si existen estimaciones energéticas aplicables. El problema es evitar una etiqueta única «disponible» que mezcle comunicación, operación y energía, o que convierta un heartbeat, SoC o `online=true` en una conclusión física no sustentada.
+Personas operadoras y técnicas necesitan saber si la información es reciente, si hay evidencia del funcionamiento de dispositivos/equipos y si existen estimaciones energéticas aplicables. El problema es evitar una etiqueta única «disponible» que mezcle comunicación, operación y energía, o que convierta un heartbeat, SoC u `online=true` en una conclusión física no sustentada.
 
 ## Estado actual
 
@@ -74,12 +74,12 @@ Los permisos deben distinguir lectura operacional detallada, mantenimiento autor
 
 ## Fallos y recuperación
 
-- **Heartbeat sin telemetría:** mantener comunicación y frescura de medición como resultados distintos; al llegar una observación tardía, conservar su tiempo original y reconciliar sin borrar el intervalo desconocido.
-- **Señales contradictorias:** no elegir la más conveniente; mostrar evidencia por rama, versión de regla y resultado desconocido si la contradicción impide concluir.
-- **Reinicio/contadores reiniciados:** separar arranques con evidencia de firmware; no calcular tasa o continuidad entre reinicios sin semántica suficiente.
-- **Datos tardíos/replay:** deduplicar, reevaluar las ventanas afectadas y registrar nueva ejecución; no alterar retroactivamente `observed_at` ni fingir que la señal estuvo disponible.
-- **Mantenimiento:** registrar vigencia y evidencia humana sin marcar automáticamente salud al cerrar una intervención; la nueva condición necesita datos posteriores.
-- **Dependencia de consulta caída:** conservar la última evaluación con antigüedad y motivo; al recuperar, reconstruir desde canónicos/eventos sin duplicar eventos ni afirmar continuidad no observada.
+- **Heartbeat sin telemetría:** mantené comunicación y frescura de medición como resultados distintos. Al llegar una observación tardía, conservá su tiempo original y reconciliá sin borrar el intervalo desconocido.
+- **Señales contradictorias:** no elijas la más conveniente. Mostrá evidencia por rama, versión de regla y resultado desconocido si la contradicción impide concluir.
+- **Reinicio/contadores reiniciados:** separá arranques con evidencia de firmware. No calcules tasa o continuidad entre reinicios sin semántica suficiente.
+- **Datos tardíos/replay:** deduplicá, reevaluá las ventanas afectadas y registrá nueva ejecución. No alteres retroactivamente `observed_at` ni finjas que la señal estuvo disponible.
+- **Mantenimiento:** registrá vigencia y evidencia humana sin marcar automáticamente salud al cerrar una intervención. La nueva condición necesita datos posteriores.
+- **Dependencia de consulta caída:** conservá la última evaluación con antigüedad y motivo. Al recuperar, reconstruí desde canónicos/eventos sin duplicar eventos ni afirmar continuidad no observada.
 
 ## Escenarios de aceptación
 
@@ -94,7 +94,7 @@ Los permisos deben distinguir lectura operacional detallada, mantenimiento autor
 
 ## Telemetría y evidencia requeridas
 
-Registrar por rama y regla: última observación/señal/heartbeat, edad, transiciones de resultado, motivo, versión, cobertura, huecos, datos tardíos, duplicados, conflictos de reloj, reinicios y evaluaciones fallidas. Para operación, conservar eventos y bitácoras relacionadas; para estimaciones, ejecución, entradas, supuestos e incertidumbre. Evitar IPs y detalles sensibles en métricas o salidas públicas.
+Registrá por rama y regla: última observación/señal/heartbeat, edad, transiciones de resultado, motivo, versión, cobertura, huecos, datos tardíos, duplicados, conflictos de reloj, reinicios y evaluaciones fallidas. Para operación, conservá eventos y bitácoras relacionadas; para estimaciones, ejecución, entradas, supuestos e incertidumbre. Evitá IPs y detalles sensibles en métricas o salidas públicas.
 
 La evidencia necesaria incluye cadencias y silencios reales, comportamiento de heartbeat/LWT si se define, pares sincronizados, diccionarios de salud/enums, perfiles, cortes conocidos y bitácoras de mantenimiento. Deben evaluarse falsos positivos/negativos de cada regla antes de cualquier publicación.
 
@@ -105,6 +105,6 @@ La evidencia necesaria incluye cadencias y silencios reales, comportamiento de h
 - **Q-003–Q-007/OPEN-004/OPEN-005:** campos, reloj, procedencia, perfiles y deduplicación.
 - **Q-009:** eventos durables necesarios para explicar estado.
 - **Q-012/Q-014:** adquisición y umbrales de frescura por consumidor.
-- **Q-017:** responsables de aprobar reglas operacionales y eventual proyección pública.
+- **Q-017:** responsables de aprobar reglas operacionales y eventual proyección pública (resuelta por `DEC-026`).
 
 La aprobación de implementación requiere contratos por faceta, reglas versionadas y evaluadas, semántica de última actualización, manejo desconocido/no aplicable y permisos. La energía/autonomía exige además modelo y validación propios; nunca se desbloquea usando SoC como sustituto.

@@ -1,6 +1,6 @@
 # Contrato de API de lectura
 
-> **Estado: línea base normativa aprobada por DEC-024 (2026-12-08); no implementado.** No existe backend objetivo desplegado. Django/DRF son propuestas del guion, no decisiones. Este contrato describe la interfaz de consulta de solo lectura, sus invariantes de seguridad y su cadena de suministro, sin fijar tablas internas, roles finales (`Q-022`) ni límites numéricos (`Q-021`).
+> **Estado: línea base normativa aprobada por DEC-024 (2026-12-08); no implementado.** No existe backend objetivo desplegado. Django/DRF están decididos (`DEC-028`). Este contrato describe la interfaz de consulta de solo lectura, sus invariantes de seguridad y su cadena de suministro. No fija tablas internas, roles finales (`Q-022`) ni límites numéricos (`Q-021`).
 
 ## 1. Principios
 
@@ -93,7 +93,7 @@ Los códigos estables forman parte del contrato; el texto puede variar.
 
 ## 8. No decisiones
 
-Framework, autenticación, OpenAPI final, nombres de rutas, paginación exacta, límites de tasa, campos públicos, indicador de disponibilidad, caché y autorización concreta.
+Framework, autenticación, OpenAPI final, nombres de rutas, paginación exacta, límites de tasa, campos públicos, indicador de disponibilidad, caché y autorización concreta. (El framework ya no está en duda: Django/DRF por `DEC-028`.)
 
 ## 9. Verificación futura
 

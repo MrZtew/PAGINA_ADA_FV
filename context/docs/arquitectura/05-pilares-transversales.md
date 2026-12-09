@@ -1,6 +1,6 @@
 # Pilares transversales
 
-> **Estado: responsabilidades delimitadas, con seguridad decidida como eje y evidencia de aplicación pendiente.** Los pilares atraviesan las cuatro capas; no forman una quinta etapa ni certifican que alguna capa esté completa.
+> **Estado: responsabilidades delimitadas, con seguridad decidida como eje y evidencia de aplicación pendiente.** Los pilares atraviesan las cuatro capas. No forman una quinta etapa ni certifican que alguna capa esté completa.
 
 ## Aplicación a cada capa
 
@@ -11,7 +11,7 @@
 | **Gestión de sistemas** | Identidad, configuración, firmware, actualización y diagnóstico. | Despliegue, monitoreo, secretos, actualizaciones, backup y restauración. | Versiones, dependencias, ejecución, reprocesamiento y bitácora. | Configuración, publicación, monitoreo y soporte diferidos con la UI. |
 | **Gobernanza del dato** | Unidades, signos, calidad, procedencia y retención local. | Validación, acceso, retención, originalidad y reconciliación. | Linaje, supuestos, particiones de validación y trazabilidad de métricas. | Clasificación, permisos, interpretación, conservación y trazabilidad de decisiones. |
 
-Estas celdas son controles que deben delimitarse y probarse, no afirmaciones de controles ya operativos.
+Estas celdas son controles que deben delimitarse y probarse. No son afirmaciones de controles ya operativos.
 
 ## Estado y evidencia pendiente
 
@@ -38,7 +38,7 @@ La seguridad es un eje **decidido** (DEC-005), no un control ya implementado. De
 
 ### Hallazgo de lectura pública en Firebase
 
-La inspección registró **lectura anónima habilitada** en Firebase Realtime Database. No se intentó escritura, elusión de controles ni exportación masiva. Debe tratarse lo publicado como accesible hasta decidir clasificación y reglas; también se observó un campo de IP privada cuyo valor no se reproduce.
+La inspección registró **lectura anónima habilitada** en Firebase Realtime Database. No se intentó escritura, elusión de controles ni exportación masiva. Lo publicado debe tratarse como accesible hasta decidir clasificación y reglas. También se observó un campo de IP privada, cuyo valor no se reproduce.
 
 Este mapa no incluye endpoints, credenciales, tokens, IPs ni otros secretos. El alcance y las cautelas están en [Firebase actual](../investigacion/firebase-actual.md); Q-001 y OPEN-010 mantienen pendiente el tratamiento. Documentar el hallazgo no autoriza cambios en la base viva.
 
@@ -53,4 +53,4 @@ Este mapa no incluye endpoints, credenciales, tokens, IPs ni otros secretos. El 
 | Gobierno | Clasificación, permisos, retención, linaje y registro de cambios/reprocesamiento. |
 | Revisión humana | Aprobación explícita para contratos, ecuaciones, migraciones, seguridad y efectos externos. |
 
-Cumplir una fila no elimina los bloqueos de las demás. Las capas 1 y 2 conservan pendientes aunque tengan base común; las capas 3 y 4 permanecen en **planificado**. Volver al [mapa de arquitectura](README.md) para consultar el estado por capacidad.
+Cumplir una fila no elimina los bloqueos de las demás. Las capas 1 y 2 conservan pendientes aunque tengan base común. Las capas 3 y 4 permanecen en **planificado**. Volvé al [mapa de arquitectura](README.md) para consultar el estado por capacidad.

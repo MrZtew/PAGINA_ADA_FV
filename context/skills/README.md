@@ -33,7 +33,7 @@ Consulta: **2026-12-07**; ampliación a pedido del responsable: **2026-12-08**. 
 | Frente | Colección encontrada | Estado de decisión |
 |---|---|---|
 | PostgreSQL | `supabase/agent-skills`, `neondatabase/postgres-skills`, `microsoft/postgres-skills`, `gburd/postgres-agent-skills` | Evaluar una al iniciar el esquema físico; licencias y neutralidad de proveedor deben revisarse. PostgreSQL está decidido; ninguna skill está aprobada. |
-| Django/DRF | `wsvincent/django-skills`, `jeffallan/claude-skills` (`django-expert`) | Solo si Django se aprueba. Licencia y calidad deben revisarse antes de instalar. |
+| Django/DRF | `wsvincent/django-skills`, `jeffallan/claude-skills` (`django-expert`) | Django está decidido (`DEC-028`); elegir una colección al iniciar el backend. Licencia y calidad deben revisarse antes de instalar. |
 | ESP32/Modbus | `esmail-sarhadi/esp32-agent-skills`, `JasonYANG170/esp-dev-skill` | Solo si se autoriza trabajo de firmware. Tratar como no confiables hasta revisión. |
 | FV/pvlib | Proyectos de cálculo solar encontrados, no una skill autoritativa de pvlib | **No adoptar** una skill de terceros como autoridad científica; escribir la propia desde pvlib y el protocolo del proyecto. |
 | MQTT | Ninguna skill autoritativa encontrada | Escribir la propia desde OASIS MQTT y Mosquitto, ya investigados. |
@@ -60,7 +60,7 @@ Decisión del responsable (2026-12-08): estas skills son para agentes que no ten
 | `test-driven-development`, `systematic-debugging`, `verification-before-completion` | Gentle AI ya impone test-first cuando aplica, diagnóstico por evidencia y verificación observada. |
 | `requesting-code-review`, `receiving-code-review` | Se solapan con la revisión nativa y `judgment-day`. |
 
-**No adoptar ahora de Superpowers:** `subagent-driven-development` y `dispatching-parallel-agents` se solapan con ODD/Gentle AI; `using-git-worktrees` y `finishing-a-development-branch` dependen del flujo Git que todavía no existe; `writing-skills` duplica `skill-creator`; `using-superpowers` y `diagnosing-superpowers` son específicas de ese harness.
+**No adoptar ahora de Superpowers:** `subagent-driven-development` y `dispatching-parallel-agents` se solapan con ODD/Gentle AI; `using-git-worktrees` y `finishing-a-development-branch` dependen del flujo Git; `writing-skills` duplica `skill-creator`; `using-superpowers` y `diagnosing-superpowers` son específicas de ese harness.
 
 ### C. Adoptar al iniciar cada frente
 
@@ -68,13 +68,13 @@ Decisión del responsable (2026-12-08): estas skills son para agentes que no ten
 |---|---|---|
 | Datasheets e informes | `pdf` (instalado: commit `c82f95b`, Apache 2.0), `xlsx` y, si se necesita, `docx` de Anthropic | PDF adoptado 2026-12-08; XLSX/DOCX al procesar esos documentos. |
 | Esquema PostgreSQL | Una colección de PostgreSQL evaluada | Al comenzar esquema/migraciones, no antes. |
-| Backend Django | Skill de Django/DRF evaluada | Solo si Django se aprueba. |
+| Backend Django | Skill de Django/DRF evaluada | Django está decidido (`DEC-028`); elegir al construir el backend. |
 | Firmware ESP32 | Skill de ESP32/Modbus evaluada | Solo con autorización de campo; nunca escritura remota a dispositivos. |
 | Frontend | `impeccable` + `frontend-design` ya disponible | Cuando comience la etapa de UI. |
+| Testing web | `webapp-testing` de Anthropic | Cuando exista una aplicación web ejecutable. |
 | Testing Python | `pytest-skill` de [LambdaTest/agent-skills](https://github.com/LambdaTest/agent-skills) (MIT) o `pytest` de [microsoft/debugpy](https://github.com/microsoft/debugpy) | Cuando exista la suite; coordinar con `test-driven-development` para no duplicar. |
 | Limpieza y consolidación de código | `deslop` de [PaulRBerg/agent-skills](https://github.com/PaulRBerg/agent-skills) (MIT) | Cuando haya código propio y PRs que revisar; nunca sustituye `code-review` ni la revisión humana. Ojo: otros repos con el mismo nombre usan licencias distintas (uno declara CC BY-SA 4.0). |
 | Arquitectura de la codebase | `improve-codebase-architecture` + `codebase-design` de [mattpocock/skills](https://github.com/mattpocock/skills) (MIT) | Cuando exista código; requiere issue tracker y sesión interactiva; solo propone y nunca cambia código. |
-| Testing web | `webapp-testing` de Anthropic | Cuando exista una aplicación web ejecutable. |
 
 ### D. Escribir propias (cuando haya experiencia real)
 
@@ -94,10 +94,10 @@ Estas skills **no se escriben todavía**: crear una sin trigger real y experienc
 
 Antes de agregar una skill:
 
-1. Verificar si el harness ya la ofrece.
-2. Verificar si la necesidad es realmente repetida y específica del proyecto.
-3. Preferir documentación ordinaria si el patrón es trivial o de una sola vez.
-4. No instalar colecciones completas: Superpowers define un flujo propio que competiría con ODD; Impeccable pertenece a una etapa diferida.
+1. Verificá si el harness ya la ofrece.
+2. Verificá si la necesidad es realmente repetida y específica del proyecto.
+3. Preferí documentación ordinaria si el patrón es trivial o de una sola vez.
+4. No instales colecciones completas: Superpowers define un flujo propio que competiría con ODD; Impeccable pertenece a una etapa diferida.
 
 ## Procedimiento de incorporación
 

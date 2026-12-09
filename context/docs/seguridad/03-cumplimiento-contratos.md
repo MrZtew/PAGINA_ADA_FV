@@ -35,8 +35,8 @@ Una celda ✔ no equivale a «cumple» en general: solo afirma el alcance de su 
 | **SEC-015** `/health` y errores sin topología | ◐ §9 | — | — | ◐ §7 | ✔ §§2,7 (G-5 corregido) |
 | **SEC-016** contrato institucional | — | — | — | G §7 (G-4) | — |
 | **SEC-017** autenticación institucional | — | — | — | G §7 (G-4) | — |
-| **SEC-018** intervención física con persona presente | — | ✔ §6 (evento con actor, alcance, instante y resultado) | ◐ §2 (frontera física; autorización y aprobadores P Q-017) | — | — |
-| **SEC-019** administradores y aprobadores | P §13 (Q-017) | — | — | — | — |
+| **SEC-018** intervención física con persona presente | — | ✔ §6 (evento con actor, alcance, instante y resultado) | ◐ §2 (frontera física; aprobadores por `DEC-026`) | — | — |
+| **SEC-019** administradores y aprobadores | P §13 (Q-017, resuelto por `DEC-026`) | — | — | — | — |
 | **SEC-020** agentes sin escritura y contenido no confiable | — | — | ◐ §2 (sin credenciales de escritura; el resto en AGENTS/GUARDRAILS) | — | — |
 | **SEC-021** dependencias e imágenes fijadas por digest | — | — | ✔ §8 (DEC-023, G-3 cerrado en texto) | — | ✔ §7 (DEC-023, G-3 cerrado en texto) |
 | **SEC-022** respaldos protegidos y ensayados | — | P §10 (Q-011) | P §§6,10 (Q-011, Q-015) | — | — |
@@ -46,7 +46,7 @@ Una celda ✔ no equivale a «cumple» en general: solo afirma el alcance de su 
 
 - **Lo que sí está escrito:** identidad por dispositivo, ausencia de comandos, solo lectura en API, respuestas con errores acotados, separación de proyecciones públicas por red y ubicación, intervención física, integridad de mensajes v1 (`DEC-022` / `G-6`) y fijación por digest `@sha256` (`DEC-023` / `G-3`).
 - **Lo que queda parcial (◐):** la mayoría de los requisitos de gestión de secretos, auditoría y acceso por recurso. Su parte faltante no se oculta: aparece como G o como P.
-- **Lo que queda abierto por diseño (P):** modo WiFi/AP (`Q-020`), clasificación y acceso Firebase (`Q-001`), administración de secretos (`Q-015`), límites de tasa (`Q-021`), autorización por recurso (`Q-022`), respaldos (`Q-011`/`Q-015`), retención de auditoría (`Q-011`) y responsables de seguridad (`Q-017`).
+- **Lo que queda abierto por diseño (P):** modo WiFi/AP (`Q-020`), clasificación y acceso Firebase (`Q-001`), administración de secretos (`Q-015`), límites de tasa (`Q-021`), autorización por recurso (`Q-022`), respaldos (`Q-011`/`Q-015`) y retención de auditoría (`Q-011`). Los responsables de seguridad quedaron resueltos por `DEC-026`.
 - **Lo que falta escribir (G):** únicamente la integración institucional (`G-4`), condicionada a recibir documentación y acceso de la Universidad (`DEC-012`).
 
 **Conclusión:** con `G-3` y `G-6` cerrados en texto por `DEC-022` y `DEC-023`, los contratos `00`–`04` cubren los requisitos aplicables del núcleo; permanece abierto **`G-4`** para la integración institucional externa. La diferencia está registrada y no se presenta como enforcement operativo.
@@ -65,7 +65,7 @@ Una celda ✔ no equivale a «cumple» en general: solo afirma el alcance de su 
 
 ### G-3 — Imágenes y dependencias sin fijación por digest
 
-- **Estado: cerrado en texto (`DEC-023`).** Exigido `@sha256`, lockfiles y revisión SPDX en `02 §8`, `04 §7` y `10-entorno-docker.md §3`. Su enforcement en CI queda pendiente de crear el repositorio.
+- **Estado: cerrado en texto (`DEC-023`).** Exigido `@sha256`, lockfiles y revisión SPDX en `02 §8`, `04 §7` y `10-entorno-docker.md §3`. Su enforcement en CI queda pendiente.
 - **Contrato:** [02](../contratos/02-mqtt.md) §8; [04](../contratos/04-api-lectura.md) §7. Registro: SEC-021.
 
 ### G-4 — Contrato de integración institucional inexistente
@@ -97,4 +97,4 @@ Una celda ✔ no equivale a «cumple» en general: solo afirma el alcance de su 
 | **Q-021** | Límites de tasa, tamaño y abuso (SEC-011). |
 | **Q-022** | Modelo de autorización y roles por recurso (SEC-013). |
 
-Q-001, Q-011, Q-015, Q-017, Q-019, Q-020, Q-021, Q-022 y OPEN-010 se citan solo donde su contenido coincide con el requisito.
+Q-001, Q-011, Q-015, Q-019, Q-020, Q-021, Q-022 y OPEN-010 se citan solo donde su contenido coincide con el requisito.

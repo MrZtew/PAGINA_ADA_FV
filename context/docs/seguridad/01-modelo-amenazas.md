@@ -6,7 +6,7 @@
 
 El modelo cubre el prototipo Firebase/HiveMQ, la arquitectura objetivo ESP32 → WiFi → AP → LAN universitaria → Mosquitto → ingesta → PostgreSQL → API, la integración institucional futura y el trabajo de agentes sobre el repositorio.
 
-Mosquitto, PostgreSQL y TimescaleDB están decididos, pero no implementados; HiveMQ es el placeholder actual y la edición TSL de TimescaleDB está aceptada (DEC-027). La red de campo llega por cable desde cada AP a la infraestructura universitaria: **no es una red satelital**. La irradiancia satelital pertenece únicamente a fuentes externas de análisis. No existe una ruta remota de comandos, control o programación hacia dispositivos (DEC-008); cualquier intervención es humana, física, presencial y documentada.
+Mosquitto, PostgreSQL y TimescaleDB están decididos, pero no implementados. HiveMQ es el placeholder actual y la edición TSL de TimescaleDB está aceptada (DEC-027). La red de campo llega por cable desde cada AP a la infraestructura universitaria: **no es una red satelital**. La irradiancia satelital pertenece únicamente a fuentes externas de análisis. No existe una ruta remota de comandos, control o programación hacia dispositivos (DEC-008); cualquier intervención es humana, física, presencial y documentada.
 
 No se fijan umbrales, frecuencias, tamaños, periodos ni objetivos numéricos. Esos valores requieren una decisión y evidencia propias.
 
@@ -77,13 +77,13 @@ El estado describe el tratamiento documental de la amenaza, no su ocurrencia ni 
 | **TM-14** | La institución propaga errores, acopla identidades o detiene el núcleo por indisponibilidad o reconciliación defectuosa. | TB-9 | SEC-003, SEC-016 | Independencia **aprobada**; contrato **abierto** en G-4 |
 | **TM-15** | Suplantación o abuso de credenciales institucionales y exfiltración por un flujo externo. | TB-9 | SEC-009, SEC-017 | **Abierto**; autenticación pendiente Q-008/OPEN-006 |
 | **TM-16** | Intruso o personal no autorizado modifica físicamente firmware, sensores, AP, medios o configuración. | TB-11 | SEC-018, SEC-019 | Modo presencial **aprobado**; procedimiento y aprobadores pendientes |
-| **TM-17** | Insider elude separación de funciones, aprueba su propio cambio o borra evidencia de administración. | TB-10, TB-11 | SEC-019, SEC-023 | **Abierto** para responsables Q-017; auditoría propuesta |
+| **TM-17** | Insider elude separación de funciones, aprueba su propio cambio o borra evidencia de administración. | TB-10, TB-11 | SEC-019, SEC-023 | **Abierto** para responsables Q-017 (resuelto por DEC-026); auditoría propuesta |
 | **TM-18** | Prompt injection en archivos, web, issues o salidas induce al agente a exfiltrar secretos o invocar herramientas fuera de alcance. | TB-10 | SEC-009, SEC-020 | **Propuesto**; guardrails especificados, no habilitados |
 | **TM-19** | Imagen, dependencia o herramienta maliciosa/sustituida ingresa sin versión e integridad verificables. | TB-10 | SEC-021 | **Decidido en regla (`DEC-023`)**: digests `@sha256`, lockfiles y SPDX exigidos en `02`/`04`/`10-entorno-docker.md` (G-3 cerrado en texto); enforcement CI pendiente |
 | **TM-20** | Respaldos, logs, exportaciones o datos Firebase revelan secretos, ubicación o información sensible y persisten sin gobierno. | TB-6, TB-12 | SEC-014, SEC-022, SEC-023 | **Abierto** para clasificación y cifrado de respaldos; retención propuesta |
 | **TM-21** | Ataques web en navegador (XSS, CSRF, robo de sesión/cookie, clickjacking o ausencia de TLS/cabeceras) comprometen sesiones o vistas de usuario/experto. | TB-8 | SEC-024, SEC-025, SEC-026, SEC-027 | **Propuesto** en [06 · Ciberseguridad página web](06-ciberseguridad-pagina-web.md); UI diferida |
 | **TM-22** | Carga de PDFs técnicos maliciosos o falsificados (`DEC-019`) explota el parser, sirve contenido activo o envenena perfiles sin revisión humana. | TB-8 | SEC-029 | **Propuesto** en [06 · Ciberseguridad página web](06-ciberseguridad-pagina-web.md); biblioteca diferida |
-| **TM-23** | El bundle frontend o las cabeceras de caché filtran credenciales, rutas internas, respuestas autenticadas o endpoints no públicos en un repo público (`DEC-017`). | TB-8, TB-10 | SEC-028, SEC-015 | **Propuesto** en [06 · Ciberseguridad página web](06-ciberseguridad-pagina-web.md) |
+| **TM-23** | El bundle frontend o las cabeceras de caché filtran credenciales, rutas internas, respuestas autenticadas o endpoints no públicos en el repositorio (`DEC-017`, `DEC-030`). | TB-8, TB-10 | SEC-028, SEC-015 | **Propuesto** en [06 · Ciberseguridad página web](06-ciberseguridad-pagina-web.md) |
 | **TM-24** | Abuso de WebSockets/SSE, `CORS` permisivo o falta de límites de tasa satura la API/página o filtra flujos en vivo a orígenes no autorizados. | TB-8 | SEC-027, SEC-030, SEC-011 | **Propuesto** en [06 · Ciberseguridad página web](06-ciberseguridad-pagina-web.md); límites en `Q-021` |
 
 ## 6. Cobertura y límites

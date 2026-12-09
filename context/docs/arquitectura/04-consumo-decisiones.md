@@ -1,12 +1,12 @@
 # 4. Consumo y decisiones: donde los datos se convierten en acciones
 
-> **Estado de capa: planificado.** La UI y la presentación están diferidas. No hay stack, pantallas ni alertas aprobadas o implementadas por este documento. Las decisiones derivan en acciones humanas; no existe canal remoto de comandos para dispositivos.
+> **Estado de capa: planificado.** La UI y la presentación están diferidas. Este documento no aprueba ni implementa stack, pantallas ni alertas. Las decisiones derivan en acciones humanas; no existe canal remoto de comandos para dispositivos.
 
 ## Propósito y frontera
 
-Delimitar qué necesitan las personas para consultar, interpretar y actuar sobre información trazable. En esta etapa se preparan fundamentos funcionales —entradas, estados, permisos, incertidumbre y aceptación— no diseño visual ni software.
+La capa delimita qué necesitan las personas para consultar, interpretar y actuar sobre información trazable. En esta etapa se preparan fundamentos funcionales: entradas, estados, permisos, incertidumbre y aceptación. No se prepara diseño visual ni software.
 
-La página existente y las figuras del PDF son referencias, no especificación. React/TypeScript, Django/DRF, Channels/WebSockets, Leaflet/OpenStreetMap y demás herramientas de `doc.md` permanecen **planificadas como propuestas**, no seleccionadas.
+La página existente y las figuras del PDF son referencias, no especificación. Django/DRF están decididos (`DEC-028`) y React/TypeScript/Vite también (`DEC-031`). Channels/WebSockets, Leaflet/OpenStreetMap y demás herramientas de `doc.md` permanecen **planificadas como propuestas**, no seleccionadas.
 
 ## Necesidades fundacionales de datos
 
@@ -54,7 +54,7 @@ Las alarmas no se declaran de máxima urgencia operativa, pero interesa no perde
 | Fichas funcionales por caso de uso | **construible** como documentación | Usuario, pregunta, entradas, estados, salida, permisos, incertidumbre y aceptación. |
 | Semántica de disponibilidad y salud | **pendiente** de propuesta y aprobación | Frescura por rama, heartbeat, Modbus/sensores, `stale`, `offline`, `unknown` y mantenimiento. |
 | Catálogo de eventos/alertas | **construible** como propuesta | Eventos prioritarios, durabilidad, latencia, deduplicación, acuse y revisión de dominio. |
-| Contratos de consulta/API | **planificado** | Modelo canónico, consumidores, permisos, paginación, errores y compatibilidad; no hay framework aprobado. |
+| Contratos de consulta/API | **planificado** | Modelo canónico, consumidores, permisos, paginación, errores y compatibilidad; Django/DRF decididos, esquema pendiente. |
 | Diseño UI/UX y tecnología de presentación | **planificado y diferido** | Fundamentos anteriores y decisión humana explícita; el diseño será desde cero. |
 
 ## Fuera del alcance inicial

@@ -144,6 +144,6 @@ Estas respuestas orientan experimentos, pero no sustituyen mediciones ni requisi
 
 ## Criterio de cierre de la investigación
 
-La decisión estará fundamentada cuando exista una tabla por señal con frecuencia de lectura, agregación, umbral, silencio máximo, latencia, buffer, retención y justificación; y cuando las pruebas comparen fidelidad, consumo y recuperación contra la línea base.
+La decisión estará fundamentada cuando exista una tabla por señal con frecuencia de lectura, agregación, umbral, silencio máximo, latencia, buffer, retención y justificación. También cuando las pruebas comparen fidelidad, consumo y recuperación contra la línea base.
 
 Hasta entonces, «fijo», «adaptativo», «cada minuto» y «cada cinco minutos» son alternativas de experimento, no requisitos.

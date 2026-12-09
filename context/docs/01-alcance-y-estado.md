@@ -1,6 +1,6 @@
 # Alcance y estado actual
 
-> **Respuesta corta:** existe una declaración de intenciones con propuestas técnicas; no existe todavía una especificación aprobada ni evidencia de campo revisada. El equipo declara artefactos provisionales adicionales que se incorporarán para análisis, pero este directorio no contiene implementación.
+> **Respuesta corta:** existe una declaración de intenciones con propuestas técnicas. Todavía no existe una especificación aprobada ni evidencia de campo revisada. El equipo declara artefactos provisionales adicionales para análisis, pero este directorio no contiene implementación.
 
 ## Estado verificado
 
@@ -15,8 +15,8 @@
 | Ecuaciones e indicadores | **Propuestos** | PDF, pp. 6–7; requieren revisión dimensional, topológica y empírica. |
 | Firebase Realtime Database y estructura JSON | **Observación acotada** | Se inspeccionaron `BANCO_1`, estado, vivo y dos históricos; no hubo exportación masiva ni escritura. |
 | Broker provisional HiveMQ | **Placeholder actual declarado** | Configuración y flujo provisional pendientes de inspección. |
-| PostgreSQL, Mosquitto y TimescaleDB | **Destino aprobado, no implementado** | PostgreSQL (DEC-001), Mosquitto (DEC-002) y TimescaleDB (DEC-009). La edición TSL de TimescaleDB está aceptada por el responsable (DEC-027). |
-| Datos crudos institucionales | **Frontera declarada; API no disponible** | Nuestra base conserva canónicos y resúmenes; el crudo de largo plazo lo conserva la Universidad y se consulta por API (DEC-012). Sin documentación ni acceso todavía. |
+| PostgreSQL, Mosquitto y TimescaleDB | **Destino aprobado, no implementado** | PostgreSQL (DEC-001), Mosquitto (DEC-002) y TimescaleDB (DEC-009). La edición TSL está aceptada (DEC-027). |
+| Datos crudos institucionales | **Frontera declarada; API no disponible** | Nuestra base conserva canónicos y resúmenes. La Universidad conserva el crudo de largo plazo y lo expone por API (DEC-012). Sin documentación ni acceso todavía. |
 | Datos de bancos, Modbus y meteorología | **Pendientes** | No se aportaron registros, series, datasheets ni respuestas de API. |
 | Repositorio Git y código | **No existentes en `ada_fv`** | Esta etapa no los crea. |
 
@@ -54,4 +54,4 @@ El PDF propone dos experiencias: un modo usuario de solo lectura y un modo exper
 8. Diseño de la transición Firebase → PostgreSQL y HiveMQ → Mosquitto, sin asumir que el destino ya está implementado.
 9. Decisión humana explícita sobre el alcance de implementación.
 
-Estas condiciones no autorizan por sí mismas la implementación; solo permiten evaluar si existe suficiente información para planificarla.
+Estas condiciones no autorizan por sí mismas la implementación. Solo permiten evaluar si existe suficiente información para planificarla.

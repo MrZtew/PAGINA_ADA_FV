@@ -4,7 +4,7 @@
 
 ## 1. Propósito y alcance
 
-Verificar de forma independiente que la documentación del proyecto sea normativamente coherente, trazable, consistente con el registro de seguridad y suficientemente acotada para construir por unidades. La revisión cubre contratos, arquitectura, decisiones, preguntas abiertas, modelo de amenazas, registro SEC, gaps, enlaces y afirmaciones de estado.
+Verificar de forma independiente que la documentación del proyecto sea normativamente coherente, trazable y consistente con el registro de seguridad. También debe ser suficientemente acotada para construir por unidades. La revisión cubre contratos, arquitectura, decisiones, preguntas abiertas, modelo de amenazas, registro SEC, gaps, enlaces y afirmaciones de estado.
 
 La revisión NO:
 
@@ -24,7 +24,7 @@ El revisor debe ser distinto del autor del artefacto revisado y trabajar desde l
 4. **Conserva trazabilidad:** toda afirmación de cumplimiento o hallazgo debe citar `archivo:línea`; si no puede obtener evidencia, usa **no verificable** y explica la limitación.
 5. **Declara alcance:** identifica fecha UTC, versión/estado de los artefactos, archivos revisados, insumos ausentes y cualquier restricción. No completa vacíos mediante suposiciones.
 
-Una segunda lectura del autor no satisface esta independencia. La designación del revisor y de los aprobadores humanos depende de Q-017.
+Una segunda lectura del autor no satisface esta independencia. La designación del revisor y de los aprobadores humanos depende de Q-017 (resuelta por `DEC-026`: los 2 responsables aprueban por instrucción explícita).
 
 ### 2.1 Obligaciones del agente ejecutor
 
@@ -40,7 +40,7 @@ Un agente que ejecute este contrato DEBE:
 8. Reportar límites reales de herramientas, cuota o acceso sin reintentar una llamada fallida ni cambiar de ejecutor para sortearlos.
 9. No declarar «aprobado»: el veredicto final es solo **apto para construcción por unidades** o **no apto**.
 10. Incluir en el encabezado la independencia, la fecha UTC, el alcance y las limitaciones, y no afirmar que su revisión autoriza contratos o despliegues.
-11. Comprobar la existencia de los insumos externos declarados: (a) documentación o acceso a la API institucional de crudos (`DEC-012`), y (b) datasheets y mapas oficiales de registros (`DEC-019`, no bloqueantes para esta etapa por la futura biblioteca de PDFs). Si no los encuentra, DEBE informarlo como limitación/recordatorio en el encabezado y NO DEBE inventar contrato, credenciales, registros ni datos.
+11. Comprobar la existencia de los insumos externos declarados: documentación o acceso a la API institucional de crudos (`DEC-012`), y datasheets y mapas oficiales de registros (`DEC-019`). Este contrato no bloquea la segunda por la futura biblioteca de PDFs. Si no los encuentra, DEBE informarlo como limitación/recordatorio en el encabezado y NO DEBE inventar contrato, credenciales, registros ni datos.
 
 Si no puede cumplir 1–3, DEBE detenerse y reportar que no es un ejecutor válido para este contrato.
 

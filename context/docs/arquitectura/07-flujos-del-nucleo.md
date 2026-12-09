@@ -33,7 +33,7 @@ Condiciones de interpretación:
 - Muestreo, agregación, almacenamiento local, transmisión, heartbeat y refresco de UI son tasas independientes. Frente a una línea base fija, la alternativa adaptativa sigue abierta (Q-012/OPEN-002).
 - SD o buffer durable local son candidatos, no capacidades aprobadas. Toda cola es acotada y necesita una política explícita de desbordamiento.
 - Mosquitto sustituirá HiveMQ por DEC-002; PostgreSQL es la base objetivo por DEC-001. **TimescaleDB fue adoptado por DEC-009**, con edición Community/TSL aceptada por `DEC-027`; no está implementado.
-- La integración institucional consume o intercambia proyecciones bajo un contrato futuro; también puede consultar los datos crudos históricos que conserva la Universidad mediante su API (DEC-012). La Universidad responde por esos crudos y la consulta es opcional: su indisponibilidad no debe detener adquisición, ingesta o persistencia del núcleo (DEC-004). La API aún no está documentada ni accesible.
+- La integración institucional consume o intercambia proyecciones bajo un contrato futuro. También puede consultar los datos crudos históricos que conserva la Universidad mediante su API (DEC-012). La Universidad responde por esos crudos y la consulta es opcional: su indisponibilidad no debe detener adquisición, ingesta o persistencia del núcleo (DEC-004). La API aún no está documentada ni accesible.
 - Los detalles y alternativas de adquisición están en [adquisición y transmisión](../investigacion/adquisicion-y-transmision.md); los límites MQTT, en [MQTT, Mosquitto y controles](../investigacion/mqtt-mosquitto-controles.md).
 
 ### Frontera de campo y agentes
@@ -147,7 +147,7 @@ Estos escenarios son contratos de comportamiento **propuestos**. Podrán convert
 | Experimento fijo/adaptativo | Comparación de fidelidad, energía total, tráfico, recuperación, señales congeladas y recuperación simultánea contra línea base fija. | Q-012/OPEN-002; **decisión abierta**. |
 | Buffer y capacidad | Durabilidad local, límites, desgaste, desbordamiento, prioridades, colas broker/ingesta y recuperación. | Q-009/Q-013/Q-015/OPEN-009. |
 | Contratos y seguridad | Identidad autenticada, topics/ACL/TLS, esquema/versiones, cuarentena, minimización y amenazas. | Q-001/Q-002/Q-003/DEC-005. |
-| Persistencia y operación | Claves, retención, datos tardíos, backup/restauración, RTO/RPO, observabilidad y responsables. PostgreSQL y TimescaleDB están decididos; **TimescaleDB no está implementado**. | Q-010/Q-011/Q-015/Q-017/OPEN-003; OPEN-001 resuelta condicionalmente por DEC-009. |
+| Persistencia y operación | Claves, retención, datos tardíos, backup/restauración, RTO/RPO, observabilidad y responsables. PostgreSQL y TimescaleDB están decididos; **TimescaleDB no está implementado**. | Q-011/Q-015/OPEN-003; OPEN-001 resuelta por DEC-009 y DEC-027. |
 | Frontera externa y consumo | Dirección institucional, fuente de verdad, responsabilidad del crudo, API de consulta, idempotencia externa, autonomía del núcleo y degradación UI. | Q-008/Q-014/OPEN-006/OPEN-008. |
 
 ## 8. Decisiones explícitamente abiertas para T3

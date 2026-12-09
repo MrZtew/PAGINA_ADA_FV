@@ -1,10 +1,12 @@
 # 3. Análisis: convertir información en conocimiento
 
-> **Estado de capa: planificado.** No hay modelos, ecuaciones, métricas, librerías ni fuentes externas seleccionadas o validadas por este mapa. Ninguna capacidad está marcada como **implementado objetivo**.
+> **Estado de capa: planificado.** Este mapa no seleccionó ni validó modelos, ecuaciones, métricas, librerías ni fuentes externas. Ninguna capacidad lleva la etiqueta **implementado objetivo**.
 
 ## Propósito y frontera
 
-Investigar cómo transformar telemetría y contexto en indicadores, estimaciones, diagnósticos y anomalías con incertidumbre explícita. La capa consume datos con calidad y procedencia; no corrige silenciosamente adquisición defectuosa ni convierte una correlación en una acción automática.
+La capa investiga cómo transformar telemetría y contexto en indicadores, estimaciones, diagnósticos y anomalías, con incertidumbre explícita.
+
+Consume datos con calidad y procedencia. No corrige en silencio una adquisición defectuosa ni convierte una correlación en una acción automática.
 
 ## Preguntas candidatas
 
@@ -44,7 +46,7 @@ Las ecuaciones y metas del PDF son propuestas, no resultados. El [inventario de 
 | GOES-19 | **planificado**, no seleccionado | Producto, cobertura, resolución, carácter provisional, procesamiento, licencia y validación local. |
 | Historial de mantenimiento y metadatos | **planificado** | Intervenciones, suciedad, sombras, orientación, inclinación, cambios de configuración y equipos. |
 
-**No se reconcilian ni se seleccionan NASA POWER/Global Solar Atlas frente a Open-Meteo/GOES-19 sin evidencia.** No son automáticamente intercambiables: primero deben compararse variable, significado, resolución espacial/temporal, latencia, cobertura, licencia y desempeño frente a observaciones locales. La investigación primaria sigue registrada como pendiente en [fuentes](../fuentes/registro-fuentes.md) y [preguntas abiertas](../preguntas-abiertas.md).
+**No se reconcilian ni se seleccionan NASA POWER/Global Solar Atlas frente a Open-Meteo/GOES-19 sin evidencia.** No son automáticamente intercambiables. Primero deben compararse variable, significado, resolución espacial/temporal, latencia, cobertura, licencia y desempeño frente a observaciones locales. La investigación primaria sigue registrada como pendiente en [fuentes](../fuentes/registro-fuentes.md) y [preguntas abiertas](../preguntas-abiertas.md).
 
 ## Recursos de validación
 
@@ -59,11 +61,11 @@ Las ecuaciones y metas del PDF son propuestas, no resultados. El [inventario de 
 
 ## Investigación abierta y salida esperada
 
-1. Definir cada métrica con unidad, frontera, ventana, entradas, calidad, no aplicabilidad e incertidumbre.
-2. Revisar fuentes primarias de modelos y fuentes solares antes de elegir tecnologías.
-3. Comparar datos externos con referencia local sin recalibrar referencias silenciosamente.
-4. Predeclarar exactitud, cobertura, residuos, latencia y criterios de aceptación por caso de uso.
-5. Diseñar pruebas con huecos, datos tardíos, cambios de equipo, sombras, suciedad y estaciones.
-6. Someter ecuaciones y resultados a revisión humana de campo/dominio antes de convertirlos en alertas.
+1. Definí cada métrica con unidad, frontera, ventana, entradas, calidad, no aplicabilidad e incertidumbre.
+2. Revisá las fuentes primarias de modelos y fuentes solares antes de elegir tecnologías.
+3. Compará datos externos con referencia local sin recalibrar referencias en silencio.
+4. Predeclará exactitud, cobertura, residuos, latencia y criterios de aceptación por caso de uso.
+5. Diseñá pruebas con huecos, datos tardíos, cambios de equipo, sombras, suciedad y estaciones.
+6. Someté ecuaciones y resultados a revisión humana de campo/dominio antes de convertirlos en alertas.
 
-Hasta contar con esa evidencia, esta capa produce preguntas y protocolos de investigación, no diagnósticos operativos ni afirmaciones de precisión. Los controles comunes se aplican desde [pilares transversales](05-pilares-transversales.md).
+Hasta contar con esa evidencia, esta capa produce preguntas y protocolos de investigación. No produce diagnósticos operativos ni afirmaciones de precisión. Los controles comunes se aplican desde [pilares transversales](05-pilares-transversales.md).

@@ -1,6 +1,6 @@
 # Mecanismos de control para agentes, repositorio e infraestructura
 
-> **Estado: investigación primaria como insumo para T4; no es el `AGENTS.md` ni el `GUARDRAILS.md` final.** Consulta de todas las fuentes: **2026-12-07**. No hay repositorio GitHub, runner, sandbox, broker objetivo ni despliegue configurado por este documento. Las filas son controles propuestos, no afirmaciones de que ya operan.
+> **Estado: investigación primaria como insumo para T4; no es el `AGENTS.md` ni el `GUARDRAILS.md` final.** Consulta de todas las fuentes: **2026-12-07**. No hay runner, sandbox, broker objetivo ni despliegue configurado por este documento. Las filas son controles propuestos, no afirmaciones de que ya operan.
 
 ## 1. Frontera de autoridad: límite inequívoco
 

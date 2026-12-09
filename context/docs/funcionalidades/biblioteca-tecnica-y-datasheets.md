@@ -78,12 +78,12 @@ Los permisos separan lectura, carga documental, extracción, edición de borrado
 
 ## Fallos y recuperación
 
-- **PDF sin texto:** comprobar primero si existe capa de texto utilizable; solo entonces proponer OCR. Si falla, conservar páginas afectadas y campos vacíos para transcripción/revisión humana.
-- **Tabla bilingüe o ambigua:** conservar texto original, idioma y candidatos de mapeo; no fusionar traducciones ni valores hasta revisión. Una nueva extracción genera versión y diferencias.
-- **STC/NOCT o columnas múltiples:** conservar todas las columnas pertinentes y su condición; bloquear la selección hasta que una persona elija y justifique la aplicable. No convertir con fórmulas arbitrarias.
-- **Extracción incompleta/conflictiva:** marcar campos afectados, no el documento entero como válido; reintentar con extractor versionado o corrección humana sin borrar el intento anterior.
-- **Clon o edición fallida:** no modificar la versión origen; reintentar el borrador de forma idempotente y resolver conflictos por versión explícita, sin sobrescritura silenciosa.
-- **Documento sustituido o retractado:** registrar nueva versión/estado y vigencia; las asociaciones y observaciones históricas conservan el perfil usado entonces, con revisión de impacto si procede.
+- **PDF sin texto:** comprobá primero si existe capa de texto utilizable; solo entonces proponé OCR. Si falla, conservá páginas afectadas y campos vacíos para transcripción/revisión humana.
+- **Tabla bilingüe o ambigua:** conservá texto original, idioma y candidatos de mapeo; no fusiones traducciones ni valores hasta revisión. Una extracción nueva genera versión y diferencias.
+- **STC/NOCT o columnas múltiples:** conservá todas las columnas pertinentes y su condición; bloqueá la selección hasta que una persona elija y justifique la aplicable. No conviertas con fórmulas arbitrarias.
+- **Extracción incompleta/conflictiva:** marcá los campos afectados, no el documento entero como válido; reintentá con extractor versionado o corrección humana sin borrar el intento anterior.
+- **Clon o edición fallida:** no modifiques la versión origen; reintentá el borrador de forma idempotente y resolvé conflictos por versión explícita, sin sobrescritura silenciosa.
+- **Documento sustituido o retractado:** registrá nueva versión/estado y vigencia; las asociaciones y observaciones históricas conservan el perfil usado entonces, con revisión de impacto si procede.
 
 ## Escenarios de aceptación
 
@@ -98,7 +98,7 @@ Los permisos separan lectura, carga documental, extracción, edición de borrado
 
 ## Telemetría y evidencia requeridas
 
-Registrar sin contenido protegido innecesario: documentos y versiones, páginas procesadas, método/versión de extracción, campos detectados/ausentes/conflictivos, idioma, necesidad y resultado de OCR, selección de tabla/columna, correcciones, revisiones humanas, clones/diferencias, errores/reintentos y cambios de asociación. Las métricas de confianza deben conservar su origen y no confundirse con exactitud técnica.
+Registrá sin contenido protegido innecesario: documentos y versiones, páginas procesadas, método/versión de extracción, campos detectados/ausentes/conflictivos, idioma, necesidad y resultado de OCR, selección de tabla/columna, correcciones, revisiones humanas, clones/diferencias, errores/reintentos y cambios de asociación. Las métricas de confianza deben conservar su origen y no confundirse con exactitud técnica.
 
 Para aprobar se necesita un corpus representativo autorizado de PDFs con texto y escaneados, español/inglés, tablas STC/NOCT, notas y campos ausentes; referencias transcritas/verificadas por personas; criterios de fidelidad; licencias; inventario de equipos/revisiones; y matriz de aprobadores. No se afirma cobertura ni precisión de extracción sin esa evaluación.
 
@@ -106,7 +106,7 @@ Para aprobar se necesita un corpus representativo autorizado de PDFs con texto y
 
 - **Q-003/Q-005/Q-006/OPEN-004:** diccionarios, equipos reales, perfiles y normalización son el propósito pendiente.
 - **Q-001/DEC-005/DEC-006:** clasificación, seguridad, licencias y derechos de documentos/salidas.
-- **Q-017:** aprobadores de perfiles, mapas, ecuaciones y asociaciones a instalaciones.
+- **Q-017:** aprobadores de perfiles, mapas, ecuaciones y asociaciones a instalaciones (resuelta por `DEC-026`).
 - **Q-018:** variedad/capacidad de bancos y equipos por soportar sin límite rígido de ocho.
 - **Decisiones funcionales pendientes:** alcance documental, esquema de ficha, reglas STC/NOCT por caso de uso, criterios de revisión, herramientas de extracción/OCR y política de versiones.
 

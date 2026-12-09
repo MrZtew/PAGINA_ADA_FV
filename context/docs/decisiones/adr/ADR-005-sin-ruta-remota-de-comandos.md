@@ -33,4 +33,4 @@ Toda programación o intervención es realizada por una persona autorizada, fís
 
 ## Preguntas abiertas
 
-No está abierta la existencia de una ruta remota. Q-017: responsables y aprobadores del procedimiento. Falta definir formato de registro presencial, evidencia de mantenimiento y verificación operativa de ACL/red sin convertir esos pendientes en una excepción a DEC-008.
+No está abierta la existencia de una ruta remota. Q-017: responsables y aprobadores del procedimiento (resuelta por `DEC-026`). Falta definir formato de registro presencial, evidencia de mantenimiento y verificación operativa de ACL/red sin convertir esos pendientes en una excepción a DEC-008.

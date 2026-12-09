@@ -71,12 +71,12 @@ Los permisos separan lectura de datos, generación, publicación y acceso al inf
 
 ## Fallos y recuperación
 
-- **Datos tardíos:** marcar el resultado provisional cuando corresponda; deduplicar y recalcular ventanas afectadas en una nueva ejecución, con vínculo y comparación frente al informe anterior.
-- **Banco incompleto o incompatible:** excluir solo bajo regla explícita, listar exclusión/motivo y no etiquetar el resto como consolidado completo. No imputar ceros.
-- **Fallo de cálculo:** conservar entradas, configuración y error; reintentar de forma idempotente desde el último artefacto válido sin confirmar cifras incompletas.
-- **Fallo de exportación:** separar contenido lógico ya persistido de CSV/PDF fallido; reintentar el formato sin recalcular innecesariamente ni duplicar informes lógicos.
-- **Cambio de esquema/modelo/configuración:** seleccionar versiones por vigencia o declarar incompatibilidad; nunca usar «la actual» para reinterpretar silenciosamente todo el periodo.
-- **Entrega externa fallida:** mantener el núcleo y el informe local independientes; reintentar con clave externa y reconciliación cuando exista contrato, sin prometer entrega previa.
+- **Datos tardíos:** marcá el resultado provisional cuando corresponda, deduplicá y recalculá las ventanas afectadas en una nueva ejecución, con vínculo y comparación frente al informe anterior.
+- **Banco incompleto o incompatible:** excluí solo bajo regla explícita, listá la exclusión/motivo y no etiquetes el resto como consolidado completo. No imputes ceros.
+- **Fallo de cálculo:** conservá entradas, configuración y error. Reintentá de forma idempotente desde el último artefacto válido sin confirmar cifras incompletas.
+- **Fallo de exportación:** separá el contenido lógico ya persistido del CSV/PDF fallido. Reintentá el formato sin recalcular innecesariamente ni duplicar informes lógicos.
+- **Cambio de esquema/modelo/configuración:** seleccioná versiones por vigencia o declarí incompatibilidad. Nunca uses «la actual» para reinterpretar silenciosamente todo el periodo.
+- **Entrega externa fallida:** mantené el núcleo y el informe local independientes. Reintentá con clave externa y reconciliación cuando exista contrato, sin prometer entrega previa.
 
 ## Escenarios de aceptación
 
@@ -91,7 +91,7 @@ Los permisos separan lectura de datos, generación, publicación y acceso al inf
 
 ## Telemetría y evidencia requeridas
 
-Registrar por generación/exportación, sin datos sensibles: solicitudes, duración, etapas, entradas y cobertura, bancos incluidos/excluidos, registros esperados/recibidos/usados, duplicados, datos tardíos, errores, reintentos, versiones, ejecución, revisiones y resultado de persistencia/entrega. Conservar comparación de conteos y totales antes/después de reconciliar.
+Registrá por generación/exportación, sin datos sensibles: solicitudes, duración, etapas, entradas y cobertura, bancos incluidos/excluidos, registros esperados/recibidos/usados, duplicados, datos tardíos, errores, reintentos, versiones, ejecución, revisiones y resultado de persistencia/entrega. Conservá la comparación de conteos y totales antes/después de reconciliar.
 
 Para aprobar se requieren casos de uso y audiencias, ejemplos sintéticos con unidades/calidad/huecos, reglas de consolidación/redondeo, criterios de cobertura, política de retención y revisiones, pruebas de reproducibilidad y permisos. CSV/PDF necesitan criterios propios de fidelidad frente al contenido lógico, no una aprobación visual anticipada.
 
@@ -99,7 +99,7 @@ Para aprobar se requieren casos de uso y audiencias, ejemplos sintéticos con un
 
 - **Q-003–Q-011:** significado, tiempo, procedencia, perfiles, idempotencia, integración y retención condicionan el contenido.
 - **Q-014:** frescura/latencia por informe y consumidor.
-- **Q-017:** aprobadores de métricas, consolidación, publicación e integración.
+- **Q-017:** aprobadores de métricas, consolidación, publicación e integración (resuelta por `DEC-026`).
 - **Q-001/Q-008/OPEN-006:** clasificación y entrega institucional con independencia.
 - **Decisiones funcionales pendientes:** audiencias, periodos/granularidades, cobertura mínima, formatos CSV/PDF, serialización, publicación y retención de informes.
 

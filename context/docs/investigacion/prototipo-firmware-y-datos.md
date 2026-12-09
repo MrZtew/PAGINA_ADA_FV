@@ -21,7 +21,7 @@ En `referencias/usb-prototipo/INVERSOR SRNE/` coexisten tres líneas de firmware
 | MicroPython variante A | `01_FIRMWARE_ESP32_C3_C5_MICROPYTHON/main.py` | MQTT/TLS + Firebase (`/vivo`, `/historial`). | `ntptime` (`ts` epoch ms, o `0` si año `< 2023`) + `uptime_ms` + `seq` en RAM (se reinicia a `0` al reboot, sin `boot_id`). | `firebase_rtdb.py` genera los aliases `snake_case`, `bat_out_w`, `ac_out_w` y `timestamp: {".sv": "timestamp"}`. |
 | MicroPython variante B (`programa sebas`) | `01_FIRMWARE_ESP32_C3_C5_MICROPYTHON/programa sebas/main.py` | Firebase (`/vivo` 5 s, `/historial` 5 min, `/estado` 15 s) + MQTT (`/data` 5 s, `/status` 15 s con retained y LWT). | Firebase: `{".sv": "timestamp"}` (reloj de Google); MQTT: `time.ticks_ms()` (`ms`), sin reloj de pared, sin `seq`, sin `boot_id`. | Coincide con `fw="ada-fv-c5/1.2"` y campos de `/estado` observados en Firebase (`status.py`). |
 
-Además, `04_PRUEBA_MQTT_ESP32/test_mqtt_1s_esp32.py` prueba envío MQTT simulado a **1 s** sin bus RS485, y `03_PRUEBAS_ANTERIORES/pc_python/HISTORIAL_TRABAJO.txt` documenta un intento de lectura USB con un inversor **MUST PV30-3024 LVHM** (bloques candidatos `15201–15220` / `25201–25240`) que terminó en silencio total (`0` respuestas).
+Además, `04_PRUEBA_MQTT_ESP32/test_mqtt_1s_esp32.py` prueba envío MQTT simulado a **1 s** sin bus RS485. `03_PRUEBAS_ANTERIORES/pc_python/HISTORIAL_TRABAJO.txt` documenta un intento de lectura USB con un inversor **MUST PV30-3024 LVHM** (bloques candidatos `15201–15220` / `25201–25240`) que terminó en silencio total (`0` respuestas).
 
 ## 3. Diccionario y mapa de registros observados (SRNE)
 

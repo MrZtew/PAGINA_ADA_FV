@@ -1,10 +1,12 @@
 # 2. Mensajería y almacenamiento: el sistema circulatorio
 
-> **Estado de capa: base común delimitada y destinos parcialmente decididos, con bloqueos abiertos.** Mosquitto y PostgreSQL están aprobados pero no implementados. La capa no está completa ni ofrece garantías de extremo a extremo.
+> **Estado de capa: base común delimitada y destinos parcialmente decididos, con bloqueos abiertos.** Mosquitto y PostgreSQL están aprobados, pero no implementados. La capa no está completa ni ofrece garantías de extremo a extremo.
 
 ## Propósito y frontera
 
-Transportar observaciones y eventos, validar su contrato, normalizarlos, deduplicarlos, persistirlos y permitir recuperación/reprocesamiento con procedencia. La capa no garantiza por sí sola validez física de las mediciones, disponibilidad permanente ni entrega exactamente una vez.
+La capa transporta observaciones y eventos, valida su contrato, los normaliza, deduplica y persiste. También permite recuperación y reprocesamiento con procedencia.
+
+La capa no garantiza por sí sola validez física de las mediciones, disponibilidad permanente ni entrega exactamente una vez.
 
 ## Camino provisional y destino
 
@@ -12,7 +14,7 @@ Transportar observaciones y eventos, validar su contrato, normalizarlos, dedupli
 |---|---|---|
 | Origen | ESP32 declarado; firmware prototipo copiado y no analizado. | Perfiles/adaptadores por equipo; diseño final pendiente. |
 | Broker | **HiveMQ es el placeholder actual**; configuración y tópicos no inspeccionados. | **Mosquitto decidido y no implementado**; TLS, ACL, QoS, despliegue y migración pendientes. |
-| Ingesta | Consumidores entre broker y Firebase todavía no identificados documentalmente. | Contratos, validación, normalización e idempotencia delimitados como responsabilidades; Python es solo una propuesta no aprobada. |
+| Ingesta | Consumidores entre broker y Firebase todavía no identificados documentalmente. | Contratos, validación, normalización e idempotencia delimitados como responsabilidades; Django/DRF decididos (`DEC-028`). |
 | Persistencia | Firebase Realtime Database **observado en prototipo** mediante consulta acotada. | **PostgreSQL decidido y no implementado**; esquema y migración pendientes. |
 | Extensión temporal | No aplica como decisión del prototipo documentado. | **TimescaleDB adoptado por DEC-009**; no implementado; edición TSL aceptada (DEC-027). |
 | Seguridad | Lectura anónima de Firebase observada; flujo completo y reglas pendientes. | Modelo de amenazas, identidades, secretos, red y autorización pendientes. |
@@ -28,14 +30,13 @@ Evidencia: [Firebase actual](../investigacion/firebase-actual.md), [relevamiento
 | Separar transporte, ingesta y persistencia | **delimitado** | Los contratos deben permitir probar cada responsabilidad y conservar procedencia. |
 | MQTT, tópicos y esquema de mensajes | Contrato **pendiente** | El guion y el prototipo orientan, pero no constituyen un contrato aprobado. |
 | TimescaleDB | **adoptado; edición TSL aceptada** | DEC-009: Community/TSL es la opción adecuada para agregados, retención y compresión con muestreo de 5 s multianual; TSL aceptada por el responsable (DEC-027); Apache 2 o PostgreSQL simple quedan como alternativa. |
-| Ingesta en Python | **planificado** como propuesta | No está aprobada por mencionarse en `doc.md`; tampoco lo están framework, backend o librerías asociadas. |
-| Django/DRF, Channels, Celery/Redis, Caddy y Docker Compose | **planificado** como propuestas del guion; base de contenedores en [10 · Entorno Docker](10-entorno-docker.md) | El stack de aplicación no está aprobado; Docker en servidor universitario sigue sujeto a `Q-015`, `G-3` y `DEC-009` |
+| Django/DRF, Celery/Redis, Channels, Caddy y Docker Compose | **Django/DRF decididos (`DEC-028`) y Celery/Redis (`DEC-032`)**; Channels, Caddy y Docker Compose siguen como propuestas; base de contenedores en [10 · Entorno Docker](10-entorno-docker.md) | El detalle de procesos no está aprobado; Docker en servidor universitario sigue sujeto a `Q-015` y `G-3` |
 
 La evaluación y licencias están en [TimescaleDB](../investigacion/timescaledb.md). El equipo adoptó la extensión por DEC-009; las mediciones de capacidad siguen pendientes.
 
 ## Porciones construibles y precondiciones
 
-Estas porciones pueden prepararse como diseño o contratos propuestos; implementarlas requiere una autorización posterior.
+Estas porciones pueden prepararse como diseño o contratos propuestos. Implementarlas requiere una autorización posterior.
 
 | Porción | Estado | Precondiciones mínimas |
 |---|---|---|
@@ -57,7 +58,7 @@ Estas porciones pueden prepararse como diseño o contratos propuestos; implement
 | Retención | Política por crudos, agregados, histogramas y eventos; datos tardíos, archivo/eliminación y costo. | Q-011 / OPEN-003 |
 | Backup y restauración | Responsables, alcance, frecuencia, cifrado, restauración limpia, integridad, RTO/RPO y pruebas. | Q-011, Q-015 |
 | Integración institucional | Dirección de flujo, fuente de verdad, contrato, autenticación, red, errores, gobierno e independencia operativa. | Q-008 / DEC-004 |
-| Operación y capacidad | Servidor, volumen real, consultas, latencia, monitoreo, actualizaciones y aprobación por especialidad. | Q-014, Q-015, Q-017 |
+| Operación y capacidad | Servidor, volumen real, consultas, latencia, monitoreo, actualizaciones y aprobación por especialidad. | Q-014, Q-015 |
 
 Las preguntas completas y su prioridad están en [preguntas abiertas](../preguntas-abiertas.md).
 

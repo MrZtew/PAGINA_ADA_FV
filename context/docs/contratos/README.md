@@ -1,6 +1,6 @@
 # Contratos del proyecto
 
-> **Estado: contratos `00`–`04` aprobados en línea base normativa (`DEC-021`, `DEC-024`, 2026-12-08); ninguno está implementado todavía.** El contrato `05` define el procedimiento de revisión integral independiente. Mantienen explícitamente abiertos el modelo JSON definitivo (`DEC-018`), datasheets (`DEC-019`), umbrales numéricos (`Q-014`/`Q-021`), roles API (`Q-022`) y la integración institucional (`G-4`/`DEC-012`). Un contrato describe significado y compatibilidad; no demuestra que exista un productor o consumidor operando.
+> **Estado: los contratos `00`–`04` están aprobados en su línea base normativa (`DEC-021`, `DEC-024`, 2026-12-08); ninguno está implementado todavía.** El contrato `05` define el procedimiento de revisión integral independiente. Mantienen explícitamente abiertos el modelo JSON definitivo (`DEC-018`), los datasheets (`DEC-019`), los umbrales numéricos (`Q-014`/`Q-021`), los roles de API (`Q-022`) y la integración institucional (`G-4`/`DEC-012`). Un contrato describe significado y compatibilidad; no demuestra que exista un productor o consumidor operando.
 
 ## Ruta de lectura
 

@@ -6,7 +6,7 @@ Los Architecture Decision Records (ADR) conservan contexto, alcance y consecuenc
 
 | ADR | Tema | Estado explícito |
 |---|---|---|
-| [ADR-001](ADR-001-monolito-modular-y-procesos-especializados.md) | Monolito modular y procesos especializados | **Aprobado mediante DEC-020** (dirección); no aprueba framework ni despliegue. |
+| [ADR-001](ADR-001-monolito-modular-y-procesos-especializados.md) | Monolito modular y procesos especializados | **Aprobado mediante DEC-020** (dirección); no aprueba framework ni despliegue. Django/DRF y Celery/Redis se decidieron después (`DEC-028`, `DEC-032`). |
 | [ADR-002](ADR-002-postgresql-como-linea-base.md) | PostgreSQL como base objetivo y línea base | **Aprobado mediante DEC-001**; TimescaleDB adoptado después por DEC-009, con TSL aceptada por DEC-027. |
 | [ADR-003](ADR-003-adaptadores-y-modelo-canonico.md) | Adaptadores por perfil, modelo canónico y linaje crudo | **Aprobado mediante DEC-020** (dirección); perfiles y diccionario definitivo abiertos. |
 | [ADR-004](ADR-004-ingesta-idempotente-y-replay.md) | Ingesta idempotente y replay | **Aprobado mediante DEC-020** (dirección); `boot_id`+`sequence` por DEC-014, formato exacto abierto. |

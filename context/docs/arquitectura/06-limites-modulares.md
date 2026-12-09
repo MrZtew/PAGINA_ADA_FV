@@ -1,10 +1,10 @@
 # Límites modulares propuestos
 
-> **Estado: propuesta arquitectónica; no es una implementación ni una selección de framework.** Los módulos describen responsabilidades y propiedad conceptual de datos, no paquetes, tablas, servicios desplegados ni equipos ya asignados. Mosquitto, PostgreSQL y TimescaleDB están decididos pero no implementados; la edición TSL de TimescaleDB está aceptada (`DEC-027`).
+> **Estado: propuesta arquitectónica; no es una implementación ni una selección de framework.** Los módulos describen responsabilidades y propiedad conceptual de datos. No describen paquetes, tablas, servicios desplegados ni equipos ya asignados. Mosquitto, PostgreSQL y TimescaleDB están decididos pero no implementados; la edición TSL de TimescaleDB está aceptada (`DEC-027`).
 
 ## Propósito y reglas de lectura
 
-Estos límites traducen el [modelo conceptual](../dominio/modelo-conceptual.md) y los [flujos del núcleo](07-flujos-del-nucleo.md) a unidades que futuros agentes puedan cambiar y probar sin romper las invariantes INV-01–INV-12. Conservan las cuatro capas de [DEC-007](../decisiones/registro-decisiones.md) y los [cuatro pilares transversales](05-pilares-transversales.md); no añaden una quinta capa ni convierten cada módulo en un microservicio.
+Estos límites traducen el [modelo conceptual](../dominio/modelo-conceptual.md) y los [flujos del núcleo](07-flujos-del-nucleo.md) a unidades que futuros agentes puedan cambiar y probar sin romper las invariantes INV-01–INV-12. Conservan las cuatro capas de [DEC-007](../decisiones/registro-decisiones.md) y los [cuatro pilares transversales](05-pilares-transversales.md). No añaden una quinta capa ni convierten cada módulo en un microservicio.
 
 «Propietario del fallo» identifica la responsabilidad que debe detectar, clasificar, contener y aportar evidencia. No significa que ese módulo pueda ocultar el fallo, reparar datos de otro propietario ni prometer recuperación no demostrada.
 
@@ -18,7 +18,7 @@ Se propone evaluar un **monolito modular para el núcleo de dominio y consulta**
 - compartir un despliegue o una base PostgreSQL no autoriza compartir tablas, transacciones o acceso interno entre módulos;
 - una frontera de proceso no garantiza durabilidad, entrega única ni aislamiento: cada efecto necesita su propia política de idempotencia y fallo.
 
-Esta candidatura busca reducir complejidad distribuida sin impedir escalar los flujos con necesidades distintas. **No aprueba Python, Celery, Redis, Docker Compose ni otros frameworks; tampoco aprueba microservices.** Django y DRF quedaron decididos por `DEC-028`; la topología final requiere decisiones posteriores. Ver [ADR-001](../decisiones/adr/ADR-001-monolito-modular-y-procesos-especializados.md).
+Esta candidatura busca reducir complejidad distribuida sin impedir escalar los flujos con necesidades distintas. **No aprueba Python, Celery, Redis, Docker Compose ni otros frameworks; tampoco aprueba microservices.** Django y DRF quedaron decididos por `DEC-028`, y Celery/Redis por `DEC-032`. La topología final requiere decisiones posteriores. Ver [ADR-001](../decisiones/adr/ADR-001-monolito-modular-y-procesos-especializados.md).
 
 ## Catálogo de módulos y propiedad
 
@@ -72,14 +72,14 @@ La clave final no se fija aquí. Identificador de productor, secuencia y `boot_i
 - **Propietario del fallo:** persistencia de datos; indisponibilidad o conflicto no puede reportarse como persistido y debe permitir reintento idempotente o fallo explícito.
 - **Punto de extensión:** evolucionar esquema, índices, particionamiento o retención mediante migraciones propias y pruebas de replay/restauración; la extensión TimescaleDB adoptada por DEC-009 mantiene su edición TSL aceptada (`DEC-027`).
 
-PostgreSQL es la base objetivo por DEC-001 y TimescaleDB fue adoptado por DEC-009 (edición Community/TSL aceptada por `DEC-027`); su adopción no aprueba esquema ni despliegue. Ver [ADR-002](../decisiones/adr/ADR-002-postgresql-como-linea-base.md).
+PostgreSQL es la base objetivo por DEC-001 y TimescaleDB fue adoptado por DEC-009 (edición Community/TSL aceptada por `DEC-027`). Su adopción no aprueba esquema ni despliegue. Ver [ADR-002](../decisiones/adr/ADR-002-postgresql-como-linea-base.md).
 
 ### M-05 — Analítica, agregación y replay
 
 - **Capa:** 3. Análisis.
 - **Responsabilidad:** derivar ventanas, agregados, indicadores y resultados de modelos con entradas, algoritmo, configuración y ejecución versionados; planificar y ejecutar reprocesamientos reconciliables.
 - **Datos propios:** definiciones de algoritmos/recetas, ejecuciones, checkpoints, agregados, resultados derivados, incertidumbre y linaje de reprocesamiento.
-- **Entradas:** canónicos y, cuando exista cuarentena, originales obtenidos mediante contratos de M-04, datasets externos con procedencia propia y configuración aprobada.
+- **Entradas:** canónicos y, cuando exista cuarentena, originales obtenidos mediante contratos de M-04; datasets externos con procedencia propia y configuración aprobada.
 - **Salidas:** derivados versionados, solicitudes de actualización de modelos de lectura, diferencias de reconciliación y evidencia de ejecución.
 - **Dependencias permitidas:** contratos públicos de M-02/M-04, M-08 para evidencia y M-09 para parámetros.
 - **Dependencias y efectos prohibidos:** mutar observaciones o evidencia en cuarentena, duplicar energía/conteos al reintentar, corregir timestamps, presentar estimación como medición, activar dispositivos o declarar modelos validados sin revisión de dominio.
@@ -179,7 +179,7 @@ Escalar réplicas no elimina colas finitas, conflictos de escritura, límites de
 ## Antipatrones prohibidos para futuros agentes
 
 - Importar funciones internas o acceder a tablas de otro módulo para «resolver rápido» una consulta o escritura.
-- Introducir microservices, Django/DRF, Celery/Redis, TimescaleDB o particionamiento como si estos documentos los hubieran aprobado.
+- Introducir microservices, Celery, Redis, TimescaleDB o particionamiento como si estos documentos los hubieran aprobado. (Django/DRF sí están aprobados por `DEC-028`; Celery/Redis por `DEC-032`.)
 - Convertir cada entidad en servicio o crear una base compartida sin dueño, con migraciones y joins transversales.
 - Usar `bank_id`, ESP32, sensor, inversor, alias Firebase o ID institucional como identidades intercambiables.
 - Codificar ocho bancos, perfiles homogéneos, frecuencias, retención, umbrales o capacidades no aprobados.

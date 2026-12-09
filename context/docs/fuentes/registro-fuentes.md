@@ -1,6 +1,6 @@
 # Registro de fuentes
 
-> **Estado: investigación en curso.** Hay fuentes primarias del proyecto y frentes externos investigados con fecha y alcance explícitos. Completar una revisión documental no selecciona tecnologías, resuelve la evidencia de campo ni valida el sistema.
+> **Estado: investigación en curso.** Hay fuentes primarias del proyecto y frentes externos investigados con fecha y alcance explícitos. Completar una revisión documental no selecciona tecnologías, no resuelve la evidencia de campo ni valida el sistema.
 
 ## Fuentes primarias del proyecto
 
@@ -13,6 +13,7 @@
 | SRC-P-005 | Relevamiento del equipo: 25 respuestas y corrección sobre Mosquitto | Recibido durante esta etapa | Decisiones, equipo, restricciones, hardware declarado y pendientes | Respuestas declaradas; requieren artefactos cuando se indica. Síntesis en `docs/03-relevamiento-inicial.md`. |
 | SRC-P-006 | `referencias/usb-prototipo/`, copia de USB `D:` | Copiado y verificado 2026-12-07 | Firmware prototipo y demás contenido de la USB; 161 archivos, hashes SHA-256 coincidentes | No definitivo ni aprobado; HiveMQ/Firebase provisionales. Local excluido de Git, sin revisar secretos/licencias; no analizar como fase actual. |
 | SRC-P-007 | [`doc.md`](../../../doc.md), guion narrativo de arquitectura | Recibido; sin versión ni fecha explícita | Recorrido por capas y pilares, y lista de tecnologías para presentación | **No es especificación aprobada.** Presenta como seleccionadas tecnologías todavía propuestas (por ejemplo TimescaleDB o el stack web) y debe contrastarse con decisiones y contratos vigentes. |
+| SRC-P-008 | Paquete `Aulas-Sostenibles-Contexto-IA` del compañero | Recibido 2026-12-08 | `AGENTS.md`/`CLAUDE.md` de entrada, `PROMPT_INICIAL.md`, `CONTEXTO_MAESTRO.md` y referencias (HTML de arquitectura, nota Obsidian, imágenes) | Contexto de trabajo, no especificación aprobada. Su stack (React/Vite, Celery/Redis) se incorporó solo por instrucción del responsable (`DEC-031`, `DEC-032`). |
 
 ## Fuentes externas y estado de investigación
 
@@ -31,28 +32,31 @@
 
 ## Fuentes externas de skills
 
-Consultadas el 2026-12-07 para la selección descrita en `skills/README.md`:
+Consultadas el 2026-12-07 y ampliadas el 2026-12-08 para la selección descrita en `skills/README.md`:
 
 | Fuente | Evidencia | Licencia | Uso previsto |
 |---|---|---|---|
-| [obra/superpowers](https://github.com/obra/superpowers) | 15 skills de metodología; catálogo y `SKILL.md` revisados | MIT | Subconjunto complementario a ODD, no la colección completa |
-| [anthropics/skills](https://github.com/anthropics/skills) | Skills documentales y técnicas; README y estructura revisados | Apache 2.0 en gran parte; verificar cada carpeta | PDF ahora; otras al aparecer su artifact |
+| [obra/superpowers](https://github.com/obra/superpowers) | 15 skills de metodología; catálogo y `SKILL.md` revisados | MIT | No adoptar mientras se use Gentle AI/ODD, no la colección completa |
+| [anthropics/skills](https://github.com/anthropics/skills) | Skills documentales y técnicas; README y estructura revisados | Apache 2.0 en gran parte; verificar cada carpeta | PDF adoptado (commit `c82f95b`); otras al aparecer su artifact |
 | [pbakaus/impeccable](https://github.com/pbakaus/impeccable) | Skill de calidad de interfaz con comandos de crítica y auditoría | Apache 2.0 | Solo etapa de UI, diferida |
+| [mattpocock/skills](https://github.com/mattpocock/skills) | Skills de ingeniería y productividad | MIT | Piezas puntuales cuando exista código |
+| [PaulRBerg/agent-skills](https://github.com/PaulRBerg/agent-skills) | `deslop`, `codebase-design`, `code-polish` y utilidades | MIT | `deslop` cuando exista código |
+| [LambdaTest/agent-skills](https://github.com/LambdaTest/agent-skills) | Skills de testing por framework | MIT | `pytest-skill` cuando exista suite Python |
 | [agentskills.io/specification](https://agentskills.io/specification) | Formato `SKILL.md`, frontmatter y divulgación progresiva | Especificación abierta | Formato de skills propias |
 | Colecciones de PostgreSQL, Django, ESP32 y FV | Repositorios comunitarios identificados; calidad y licencia heterogéneas | Sin verificar caso por caso | Solo evaluación cuando el stack correspondiente exista |
 
-Ninguna de estas fuentes acredita que las skills estén instaladas, aprobadas o sean controles de seguridad.
+Ninguna de estas fuentes acredita que las skills estén aprobadas o sean controles de seguridad. Algunas están instaladas en el entorno local del agente, fuera del repositorio.
 
 ## Formato obligatorio para nuevas entradas
 
 Cada fuente debe registrar:
 
-- URL o ubicación local y título exacto.
-- Autor u organización.
-- Versión o fecha de publicación, si existe.
-- Fecha de consulta.
-- Página, sección o fragmento relevante.
-- Afirmación que respalda y alcance de esa evidencia.
-- Contradicciones, supuestos y preguntas abiertas.
+- URL o ubicación local y título exacto;
+- autor u organización;
+- versión o fecha de publicación, si existe;
+- fecha de consulta;
+- página, sección o fragmento relevante;
+- afirmación que respalda y alcance de esa evidencia;
+- contradicciones, supuestos y preguntas abiertas.
 
 No se acepta una búsqueda web ni un resumen de otro agente como sustituto de la fuente primaria.

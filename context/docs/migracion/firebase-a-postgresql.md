@@ -128,7 +128,7 @@ No se crea todavía ningún archivo de migración ejecutable.
 
 Solo si el volumen o la retención lo justifican. PostgreSQL advierte que el particionamiento suele rendir en tablas muy grandes y depende del workload. Con el volumen conocido, una tabla convencional es la línea base y debe medirse antes de particionar.
 
-## 6. Variante TimescaleDB (adoptada; edición condicionada)
+## 6. Variante TimescaleDB (adoptada; edición TSL aceptada)
 
 > TimescaleDB fue adoptado por DEC-009 para retención y análisis multianual con muestreo de 5 s. Community/TSL es la edición técnicamente adecuada por sus agregados, retención y compresión, aceptada por el responsable (DEC-027); Apache 2 o PostgreSQL simple quedan como alternativa.
 

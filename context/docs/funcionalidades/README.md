@@ -4,12 +4,12 @@
 
 ## Ruta de lectura
 
-1. Leer primero el [modelo conceptual](../dominio/modelo-conceptual.md), los [flujos del núcleo](../arquitectura/07-flujos-del-nucleo.md), las [decisiones](../decisiones/registro-decisiones.md) y las [preguntas abiertas](../preguntas-abiertas.md). Sus invariantes y bloqueos prevalecen sobre ejemplos de estas fichas.
-2. Consultar la [matriz comparativa](#matriz-comparativa) para elegir la función y evitar solapar telemetría, estado, diagnóstico e informe.
-3. Leer [Telemetría](telemetria.md) para comprender observación, recepción, historial, salud y frescura; después [Disponibilidad y estado](disponibilidad-y-estado.md) para las interpretaciones separadas de comunicación, operación y energía.
-4. Continuar con [Diagnósticos y eventos](diagnosticos-y-eventos.md) y [Análisis fotovoltaico](analisis-fotovoltaico.md), que consumen esos datos sin convertir hipótesis en certezas.
-5. Revisar [Biblioteca técnica y datasheets](biblioteca-tecnica-y-datasheets.md) como fuente de perfiles y metadatos, y [Informes](informes.md) como consumidor reproducible de todas las anteriores.
-6. Antes de proponer implementación, cerrar los bloqueos de cada ficha y los contratos transversales de unidades, calidad, telemetría, disponibilidad y API. La aprobación debe ser explícita y por especialidad.
+1. Leé primero el [modelo conceptual](../dominio/modelo-conceptual.md), los [flujos del núcleo](../arquitectura/07-flujos-del-nucleo.md), las [decisiones](../decisiones/registro-decisiones.md) y las [preguntas abiertas](../preguntas-abiertas.md). Sus invariantes y bloqueos prevalecen sobre ejemplos de estas fichas.
+2. Consultá la [matriz comparativa](#matriz-comparativa) para elegir la función y evitar solapar telemetría, estado, diagnóstico e informe.
+3. Leé [Telemetría](telemetria.md) para comprender observación, recepción, historial, salud y frescura. Después [Disponibilidad y estado](disponibilidad-y-estado.md) para las interpretaciones separadas de comunicación, operación y energía.
+4. Continuá con [Diagnósticos y eventos](diagnosticos-y-eventos.md) y [Análisis fotovoltaico](analisis-fotovoltaico.md), que consumen esos datos sin convertir hipótesis en certezas.
+5. Revisá [Biblioteca técnica y datasheets](biblioteca-tecnica-y-datasheets.md) como fuente de perfiles y metadatos, e [Informes](informes.md) como consumidor reproducible de todas las anteriores.
+6. Antes de proponer implementación, cerrá los bloqueos de cada ficha y los contratos transversales de unidades, calidad, telemetría, disponibilidad y API. La aprobación debe ser explícita y por especialidad.
 
 ## Vocabulario común de estados
 
@@ -25,7 +25,7 @@ Estos estados describen el **resultado de una consulta o proceso**, no un semáf
 | `error` | Ocurrió un fallo conocido de validación, dependencia, cálculo, extracción o persistencia. | No se presenta como `empty`, cero, éxito parcial ni diagnóstico del equipo. |
 | `forbidden` | La identidad fue reconocida, pero no tiene permiso para el alcance solicitado. | No debe filtrar existencia, valores, metadatos sensibles ni contenido mediante mensajes o salidas alternativas. |
 
-**Desconocido** y **no aplicable** son valores de dominio adicionales, no sustitutos de estos siete estados: el primero declara evidencia insuficiente; el segundo, que una variable o condición no corresponde al perfil o contexto. Ninguno se convierte en cero. La frescura siempre se evalúa por tipo de dato con `observed_at`, `received_at`, instante de evaluación y umbral explícitos.
+**Desconocido** y **no aplicable** son valores de dominio adicionales, no sustitutos de estos siete estados. El primero declara evidencia insuficiente; el segundo, que una variable o condición no corresponde al perfil o contexto. Ninguno se convierte en cero. La frescura siempre se evalúa por tipo de dato, con `observed_at`, `received_at`, instante de evaluación y umbral explícitos.
 
 ## Matriz comparativa
 
@@ -40,12 +40,12 @@ Estos estados describen el **resultado de una consulta o proceso**, no un semáf
 
 ## Reglas funcionales compartidas
 
-- Conservar identidades separadas de banco, dispositivo, equipo, perfil fabricante/modelo/revisión e instalación física, con vigencias históricas (INV-01/INV-02).
-- Mantener procedencia desde el original hasta observaciones, eventos, cálculos y documentos derivados; registrar esquema, configuración, perfil, modelo/algoritmo y ejecución aplicables (INV-03/INV-10).
-- No sustituir tiempo de observación por recepción, procesamiento, heartbeat o replay. Las ventanas son `[inicio, fin)` y declaran cobertura (INV-04/INV-05).
-- Resolver unidad, escala, signo y frontera por perfil. Potencia no es energía; SoC no es energía disponible; cero, nulo, ausente, inválido, desconocido y no aplicable no son sinónimos (INV-06/INV-07).
-- Deduplicar antes de producir efectos y reconciliar datos tardíos sin sobrescrituras silenciosas ni dobles conteos (INV-09).
-- Aplicar mínimo privilegio, clasificación y minimización. La lectura anónima observada en Firebase no se reproduce como permiso funcional; IP, credenciales y demás datos sensibles quedan fuera de salidas no autorizadas.
+- Conservá identidades separadas de banco, dispositivo, equipo, perfil fabricante/modelo/revisión e instalación física, con vigencias históricas (INV-01/INV-02).
+- Mantené procedencia desde el original hasta observaciones, eventos, cálculos y documentos derivados. Registrá esquema, configuración, perfil, modelo/algoritmo y ejecución aplicables (INV-03/INV-10).
+- No sustituyas tiempo de observación por recepción, procesamiento, heartbeat o replay. Las ventanas son `[inicio, fin)` y declaran cobertura (INV-04/INV-05).
+- Resolvé unidad, escala, signo y frontera por perfil. Potencia no es energía; SoC no es energía disponible; cero, nulo, ausente, inválido, desconocido y no aplicable no son sinónimos (INV-06/INV-07).
+- Deduplicá antes de producir efectos y reconciliá datos tardíos sin sobrescrituras silenciosas ni dobles conteos (INV-09).
+- Aplicá mínimo privilegio, clasificación y minimización. La lectura anónima observada en Firebase no se reproduce como permiso funcional; IP, credenciales y demás datos sensibles quedan fuera de salidas no autorizadas.
 - Toda salida automatizada apoya decisiones humanas. Conforme a DEC-008, no existen comandos ni programación remota: cualquier intervención es humana, física, presencial y documentada (INV-12).
 
 ## Presentación diferida y prerrequisitos de datos

@@ -72,12 +72,12 @@ Los permisos deben separar lectura detallada autorizada, agregados destinados a 
 
 ## Fallos y recuperación
 
-- **Duplicados y solape vivo/historial:** registrar recepciones, deduplicar con la clave aprobada y absorber repeticiones antes de agregados. Misma clave con contenido distinto va a conflicto/cuarentena, sin sobrescritura.
-- **Datos tardíos o desordenados:** conservar tiempo original, ordenar para cálculo según observación/secuencia y reconciliar ventanas afectadas con nueva ejecución de linaje. La última llegada no gana por defecto.
-- **Alias/perfil desconocido:** no elegir equivalencias; mantener el crudo permitido, marcar variable desconocida o cuarentena y recuperar mediante una versión revisada del adaptador.
-- **Reloj dudoso:** conservar el timestamp original y recepción separada; marcar calidad/cuarentena sin reemplazar por hora del servidor.
-- **Corte y reconexión:** recuperar solo lo que los buffers efectivos conservaron, con límites, antigüedad y descartes visibles. Reintentos idempotentes; no prometer retención completa.
-- **Consulta o proyección caída:** no detiene adquisición ni persistencia; al volver se reconstruye desde datos canónicos sin convertir replay en observación nueva.
+- **Duplicados y solape vivo/historial:** registrá las recepciones, deduplicá con la clave aprobada y absorbé las repeticiones antes de agregar. Misma clave con contenido distinto va a conflicto/cuarentena, sin sobrescritura.
+- **Datos tardíos o desordenados:** conservá el tiempo original, ordená para cálculo según observación/secuencia y reconciliá las ventanas afectadas con una nueva ejecución de linaje. La última llegada no gana por defecto.
+- **Alias/perfil desconocido:** no elijas equivalencias. Mantené el crudo permitido, marcá variable desconocida o cuarentena y recuperá mediante una versión revisada del adaptador.
+- **Reloj dudoso:** conservá el timestamp original y la recepción separada. Marcá calidad/cuarentena sin reemplazar por hora del servidor.
+- **Corte y reconexión:** recuperá solo lo que los buffers efectivos conservaron, con límites, antigüedad y descartes visibles. Reintentos idempotentes; no prometas retención completa.
+- **Consulta o proyección caída:** no detiene adquisición ni persistencia. Al volver, se reconstruye desde datos canónicos sin convertir replay en observación nueva.
 
 ## Escenarios de aceptación
 

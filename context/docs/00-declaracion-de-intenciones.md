@@ -1,38 +1,38 @@
 # Declaración de intenciones
 
-> **Estado del documento: vigente como marco de trabajo; no aprueba diseños técnicos.**
+> **Estado del documento:** vigente como marco de trabajo; no aprueba diseños técnicos.
 
-Este documento expresa la intención del proyecto Aulas Sostenibles y las reglas para convertir propuestas en decisiones verificables. No autoriza implementación, compras, despliegue, control de equipos ni afirmaciones de desempeño.
+Este documento expresa la intención del proyecto Aulas Sostenibles. También fija las reglas para convertir propuestas en decisiones verificables. No autoriza implementación, compras, despliegue ni control de equipos. Tampoco autoriza afirmar desempeño.
 
 ## Propósito declarado
 
-Explorar una plataforma capaz de:
+El proyecto explora una plataforma capaz de:
 
 - Monitorizar ocho bancos fotovoltaicos *off-grid* de las aulas abiertas de la Universidad del Magdalena.
-- Estimar generación potencial mediante modelos físicos y datos meteorológicos.
-- Comparar estimaciones con telemetría sincronizada y evaluar el aprovechamiento del sistema.
-- Proporcionar información técnica para mantenimiento y futuros proyectos.
+- Estimar la generación potencial mediante modelos físicos y datos meteorológicos.
+- Comparar las estimaciones con la telemetría sincronizada y evaluar el aprovechamiento del sistema.
+- Aportar información técnica para mantenimiento y para futuros proyectos.
 
-La referencia a un «semi-PVsyst operacional» expresa una aspiración funcional. No declara equivalencia con PVsyst, software de dimensionamiento ni análisis económico.
+La expresión «semi-PVsyst operacional» describe una aspiración funcional. No declara equivalencia con PVsyst, con software de dimensionamiento ni con análisis económico.
 
 ## Resultado buscado en esta etapa
 
-Disponer de una base que permita a las personas y futuros agentes:
+Esta etapa busca una base que permita a las personas y a los futuros agentes:
 
 1. Distinguir hechos, propuestas, supuestos y decisiones aprobadas.
 2. Conocer los datos mínimos necesarios para diseñar y validar el sistema.
-3. Revisar contratos antes de construir productores y consumidores.
-4. Investigar con fuentes trazables y registrar incertidumbre.
+3. Revisar los contratos antes de construir productores y consumidores.
+4. Investigar con fuentes trazables y registrar la incertidumbre.
 5. Trabajar con límites explícitos de seguridad, calidad y revisión humana.
 
 ## Fuera de alcance por ahora
 
-- Implementación de backend, frontend, ingesta, base de datos o infraestructura.
-- Instalación de dependencias, inicialización de Git o configuración remota.
-- Escritura o control de dispositivos de campo.
-- Calibración con datos reales, certificación de precisión o validación experimental.
-- Vuelos de dron, fotogrametría o tratamiento de imágenes con personas.
-- Compromisos de disponibilidad, autonomía, SoH, degradación o ahorro.
+- Implementar backend, frontend, ingesta, base de datos o infraestructura.
+- Instalar dependencias, inicializar Git o configurar entornos remotos.
+- Escribir en dispositivos de campo o controlarlos.
+- Calibrar con datos reales, certificar precisión o validar experimentalmente.
+- Realizar vuelos de dron, fotogrametría o tratamiento de imágenes con personas.
+- Comprometer disponibilidad, autonomía, SoH, degradación o ahorro.
 
 ## Lenguaje de estado
 
@@ -48,13 +48,13 @@ Disponer de una base que permita a las personas y futuros agentes:
 
 ## Principios de decisión
 
-- Conservar la fuente, versión, fecha y contexto de cada afirmación relevante.
-- Separar frontera DC, almacenamiento, conversión, consumo AC y otras cargas o fuentes.
+- Conservar la fuente, la versión, la fecha y el contexto de cada afirmación relevante.
+- Separar la frontera DC, el almacenamiento, la conversión, el consumo AC y las demás cargas o fuentes.
 - No sustituir irradiancia por códigos de nubosidad ni SoC por energía disponible.
 - No ocultar datos faltantes, incertidumbre, residuos ni supuestos de cálculo.
-- No calibrar y evaluar con los mismos datos ni recalibrar referencias sin registro.
+- No calibrar y evaluar con los mismos datos. No recalibrar referencias sin registro.
 - Mantener revisión humana para ecuaciones, contratos, migraciones, seguridad y decisiones con efectos externos.
 
 ## Cambios a esta declaración
 
-Toda modificación de propósito o alcance debe registrarse en `odd/tasks/fundacion-documental.md`, conservar la intervención del usuario y revisar solo los artefactos afectados.
+Toda modificación de propósito o alcance debe registrarse en `odd/tasks/fundacion-documental.md`. Debe conservar la intervención del usuario y revisar solo los artefactos afectados.

@@ -76,12 +76,12 @@ Los permisos separan lectura, acuse/comentario, resolución, administración de 
 
 ## Fallos y recuperación
 
-- **Reintentos y duplicados:** registrar recepciones y absorber copias antes de efectos; una colisión con contenido diferente se cuarentena como conflicto, sin sobrescribir.
-- **Datos tardíos/replay:** conservar ocurrencia original, reevaluar solo el alcance afectado y vincular ejecución nueva. No emitir otra alerta idéntica ni cerrar automáticamente una condición por llegada tardía.
-- **Persistencia no confirmada:** no declarar evento durable ni alerta entregada; aplicar cola acotada/reintento si existe y registrar antigüedad, descarte o fallo explícito.
-- **Notificación futura fallida:** el evento persistido permanece; reintentar con idempotencia del canal y reconciliar entrega. Persistencia y notificación son confirmaciones distintas.
-- **Regla errónea o cambiada:** conservar salidas históricas con su versión, marcar revisión/reprocesamiento y no borrar acuses humanos. Los nuevos resultados no reescriben silenciosamente el pasado.
-- **Diagnóstico insuficiente o contradictorio:** mostrar incertidumbre y evidencias, abstenerse de causa única y derivar a revisión humana; no «recuperar» eligiendo la hipótesis más probable sin validación.
+- **Reintentos y duplicados:** registrá recepciones y absorbé copias antes de efectos. Una colisión con contenido diferente se cuarentena como conflicto, sin sobrescribir.
+- **Datos tardíos/replay:** conservá la ocurrencia original, reevaluá solo el alcance afectado y vinculá la ejecución nueva. No emitas otra alerta idéntica ni cierres automáticamente una condición por llegada tardía.
+- **Persistencia no confirmada:** no declares evento durable ni alerta entregada. Aplicá cola acotada/reintento si existe y registrá antigüedad, descarte o fallo explícito.
+- **Notificación futura fallida:** el evento persistido permanece. Reintentá con idempotencia del canal y reconciliá la entrega. Persistencia y notificación son confirmaciones distintas.
+- **Regla errónea o cambiada:** conservá salidas históricas con su versión, marcá revisión/reprocesamiento y no borres acuses humanos. Los nuevos resultados no reescriben en silencio el pasado.
+- **Diagnóstico insuficiente o contradictorio:** mostrá incertidumbre y evidencias, abstenete de causa única y derivá a revisión humana. No «recuperes» eligiendo la hipótesis más probable sin validación.
 
 ## Escenarios de aceptación
 
@@ -96,7 +96,7 @@ Los permisos separan lectura, acuse/comentario, resolución, administración de 
 
 ## Telemetría y evidencia requeridas
 
-Registrar sin secretos: eventos recibidos/nuevos/duplicados/conflictivos/cuarentenados, latencia ocurrencia→recepción→persistencia, cobertura y antigüedad de entradas, evaluaciones por regla/versión, errores, reprocesamientos, alertas generadas, acuses/resoluciones humanas y, si existen, entregas de notificación separadas. No usar conteo de alertas como medida directa de fallos físicos.
+Registrá sin secretos: eventos recibidos/nuevos/duplicados/conflictivos/cuarentenados, latencia ocurrencia→recepción→persistencia, cobertura y antigüedad de entradas, evaluaciones por regla/versión, errores, reprocesamientos, alertas generadas, acuses/resoluciones humanas y, si existen, entregas de notificación separadas. No uses el conteo de alertas como medida directa de fallos físicos.
 
 Para validar se requieren catálogo priorizado, casos sintéticos y reales autorizados con ocurrencias conocidas, bitácoras de mantenimiento, criterios de severidad/acuse, ejemplos de duplicados/tardíos/reinicios y evaluación de falsos positivos/negativos con verdad de referencia. La evidencia actual no acredita desempeño diagnóstico.
 
@@ -105,7 +105,7 @@ Para validar se requieren catálogo priorizado, casos sintéticos y reales autor
 - **Q-009:** catálogo inicial, durabilidad, latencia, deduplicación y acuse siguen abiertos.
 - **Q-003–Q-007:** campos, tiempo, procedencia, perfiles e idempotencia.
 - **Q-011/Q-014:** retención de eventos/evidencias y frescura por consumidor.
-- **Q-017:** responsables de reglas, modelos, severidad y cambios operativos.
+- **Q-017:** responsables de reglas, modelos, severidad y cambios operativos (resuelta por `DEC-026`).
 - **Q-001/DEC-005:** clasificación, minimización y acceso a evidencias.
 - **DEC-008:** restricción aprobada que bloquea cualquier diseño con comandos remotos.
 

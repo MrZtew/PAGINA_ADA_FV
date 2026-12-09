@@ -1,6 +1,6 @@
 # Inventario de evidencia del PDF
 
-> **Propósito:** permitir revisar qué afirma realmente la fuente inicial sin elevar sus propuestas a hechos.
+> **Propósito:** permitir revisar qué afirma realmente la fuente inicial. Ninguna propuesta del PDF se eleva a hecho.
 
 ## Matriz por páginas
 
@@ -30,13 +30,13 @@
 
 ## Observaciones numéricas de la figura 2
 
-Los valores son tratados como **datos de maqueta**. Una comprobación aritmética preliminar muestra:
+Los valores son **datos de maqueta**. Una comprobación aritmética preliminar muestra:
 
 - `68,4 V × 45,6 A ≈ 3,12 kW`.
 - `51,4 V × 15,2 A ≈ 0,78 kW`.
 - `120,4 V × 19,4 A × 0,98 ≈ 2,29 kW`, no los `2,34 kW` de potencia activa mostrados.
 
-Las diferencias podrían deberse a redondeos, fronteras o datos ficticios, pero no hay evidencia para elegir una explicación. Tampoco deben aceptarse sin reconciliación el `98,2 %` de eficiencia ni el balance `+0,78 kW`.
+Las diferencias podrían deberse a redondeos, fronteras o datos ficticios. No hay evidencia para elegir una explicación. Tampoco deben aceptarse sin reconciliación el `98,2 %` de eficiencia ni el balance `+0,78 kW`.
 
 ## Artefactos declarados fuera del PDF
 
@@ -55,4 +55,4 @@ El equipo informó que existen una base de datos de prueba en Firebase, una estr
 
 ## Regla de uso
 
-Toda nueva afirmación debe vincularse a una fuente y conservar su estado. Si una fuente contradice otra, se registra la discrepancia; no se resuelve silenciosamente eligiendo el valor más conveniente.
+Toda nueva afirmación debe vincularse a una fuente y conservar su estado. Si una fuente contradice a otra, se registra la discrepancia. No se resuelve en silencio eligiendo el valor más conveniente.

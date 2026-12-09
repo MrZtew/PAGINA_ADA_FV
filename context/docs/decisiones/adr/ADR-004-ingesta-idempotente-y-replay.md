@@ -1,6 +1,6 @@
 # ADR-004 — Ingesta idempotente y replay
 
-**Estado: Aprobado en dirección arquitectónica mediante DEC-020 (2026-12-08); no implementado.** La dirección `boot_id` + `sequence` queda fijada por `DEC-014`; el formato exacto de clave final, las pruebas de firmware y la implementación que evite dobles efectos permanecen pendientes. No garantiza por sí solo ausencia de pérdida, orden global o entrega exactamente una vez.
+**Estado: Aprobado en dirección arquitectónica mediante DEC-020 (2026-12-08); no implementado.** La dirección `boot_id` + `sequence` queda fijada por `DEC-014`. El formato exacto de clave final, las pruebas de firmware y la implementación que evite dobles efectos permanecen pendientes. No garantiza por sí solo ausencia de pérdida, orden global o entrega exactamente una vez.
 
 ## Contexto
 
@@ -10,7 +10,7 @@ Reconexiones, `/vivo`/`/historial`, reintentos, backfill y replay pueden repetir
 
 Diseñar ingesta y cada efecto posterior como operaciones idempotentes. Registrar recepciones, conservar crudo según política, deduplicar antes de efectos canónicos/derivados y tratar una misma clave con contenido distinto como conflicto/cuarentena. Replay conserva tiempos originales, usa las mismas reglas de identidad, deduplica y genera ejecución/linaje versionados con reconciliación de ventanas.
 
-Evaluar como candidatos un identificador estable del productor, secuencia de dispositivo y `boot_id`, junto con su alcance y comportamiento ante reenvío, reinicio, corrupción, cambio de firmware y reaprovisionamiento. **Por DEC-014 (2026-12-08), los ESP32 se reprogramarán en campo (`DEC-008`) para emitir `boot_id` + `sequence` con reloj NTP LAN y zona `America/Bogota` (UTC-5) para contadores diarios**, manteniendo el formato exacto y manejo de reinicios pendiente del contrato `01-telemetria` y prueba de firmware. Ack de aplicación, si se propone, solo se emite después del efecto durable que declare.
+Evaluar como candidatos un identificador estable del productor, secuencia de dispositivo y `boot_id`, junto con su alcance y comportamiento ante reenvío, reinicio, corrupción, cambio de firmware y reaprovisionamiento. **Por DEC-014 (2026-12-08), los ESP32 se reprogramarán en campo (`DEC-008`) para emitir `boot_id` + `sequence` con reloj NTP LAN y zona `America/Bogota` (UTC-5) para contadores diarios.** El formato exacto y el manejo de reinicios siguen pendientes del contrato `01-telemetria` y de una prueba de firmware. El ack de aplicación, si se propone, solo se emite después del efecto durable que declare.
 
 ## Alternativas
 

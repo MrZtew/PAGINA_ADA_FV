@@ -4,17 +4,17 @@
 
 ## Propósito y uso por futuros agentes
 
-Este modelo establece un lenguaje común para que contratos, migraciones, análisis y consumo conserven identidad, tiempo, significado físico, calidad y procedencia. Complementa los [flujos propuestos del núcleo](../arquitectura/07-flujos-del-nucleo.md) y prepara, sin sustituir, los contratos de T3.
+Este modelo establece un lenguaje común. Contratos, migraciones, análisis y consumo lo usan para conservar identidad, tiempo, significado físico, calidad y procedencia. Complementa los [flujos propuestos del núcleo](../arquitectura/07-flujos-del-nucleo.md) y prepara los contratos de T3 sin sustituirlos.
 
 Un futuro agente debe:
 
 1. usar estas entidades e invariantes para acotar cambios y revisar compatibilidad;
-2. contrastar cada propuesta con el [registro de decisiones](../decisiones/registro-decisiones.md), las [preguntas abiertas](../preguntas-abiertas.md) y evidencia de firmware/equipos;
+2. contrastar cada propuesta con el [registro de decisiones](../decisiones/registro-decisiones.md), las [preguntas abiertas](../preguntas-abiertas.md) y la evidencia de firmware/equipos;
 3. conservar las incertidumbres explícitas en vez de inferir unidades, signos, enums o topología;
 4. distinguir siempre lo observado en el prototipo de lo decidido, propuesto e implementado;
 5. someter cualquier esquema, clave de idempotencia o migración a la aprobación y validación correspondientes.
 
-La evidencia de partida está en [Firebase actual](../investigacion/firebase-actual.md), [fuentes de datos](../arquitectura/01-fuentes-de-datos.md) y [adquisición y transmisión](../investigacion/adquisicion-y-transmision.md). Este documento la enlaza, no la reproduce como si fuera exhaustiva.
+La evidencia de partida está en [Firebase actual](../investigacion/firebase-actual.md), [fuentes de datos](../arquitectura/01-fuentes-de-datos.md) y [adquisición y transmisión](../investigacion/adquisicion-y-transmision.md). Este documento la enlaza; no la reproduce como si fuera exhaustiva.
 
 ## Entidades y relaciones delimitadas
 
@@ -43,7 +43,7 @@ Estas relaciones delimitan significado, no cardinalidades físicas aprobadas. En
 
 - **`bank_id` identifica la instalación lógica**, no el ESP32, un sensor, un inversor ni una credencial. Los identificadores de dispositivo y equipo son independientes.
 - **Un reemplazo no borra ni reescribe la historia.** La baja y el alta se modelan como asociaciones con vigencia; observaciones y eventos anteriores conservan el dispositivo/equipo que los originó.
-- La reutilización de un dispositivo en otro contexto exige una asociación nueva y trazable; no debe fusionar automáticamente historias por reutilizar un identificador físico.
+- La reutilización de un dispositivo en otro contexto exige una asociación nueva y trazable. No debe fusionar automáticamente historias por reutilizar un identificador físico.
 - **Los ocho bancos iniciales no son un límite del modelo.** La capacidad objetivo sigue abierta en Q-018.
 - Un banco puede reunir perfiles diferentes. La normalización debe conservar extensiones y datos específicos del fabricante, además del payload original cuando corresponda; no se reduce todo al denominador común.
 - Un mapeo institucional es una correspondencia adicional, nunca una excusa para cambiar `bank_id` o fusionar entidades del núcleo.
@@ -109,7 +109,7 @@ Conforme a [DEC-008](../decisiones/registro-decisiones.md), las alertas apoyan a
 
 ## Idempotencia y deduplicación candidatas
 
-Aún **no existe una clave final de idempotencia**. Se deben evaluar con evidencia del firmware definitivo y del flujo provisional:
+Aún **no existe una clave final de idempotencia**. Deben evaluarse con evidencia del firmware definitivo y del flujo provisional:
 
 - identificador estable de evento/mensaje asignado por el productor;
 - secuencia de dispositivo junto con identidad de dispositivo;

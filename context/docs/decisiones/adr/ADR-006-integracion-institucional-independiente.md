@@ -1,6 +1,6 @@
 # ADR-006 — Integración institucional con operación independiente
 
-**Estado: Aprobado mediante DEC-004 para independencia del núcleo y existencia de conexión.** Dirección de flujo, fuente de verdad, contrato, autenticación, red y seguridad detallada permanecen abiertos; no hay integración implementada por este ADR.
+**Estado: Aprobado mediante DEC-004 para independencia del núcleo y existencia de conexión.** Dirección de flujo, fuente de verdad, contrato, autenticación, red y seguridad detallada permanecen abiertos. No hay integración implementada por este ADR.
 
 ## Contexto
 
@@ -8,7 +8,7 @@ El proyecto debe conectarse con la base institucional sin depender operativament
 
 ## Decisión
 
-Mantener adquisición, ingesta y persistencia del núcleo independientes de la disponibilidad institucional, y establecer la conexión mediante una frontera anticorrupción con contratos versionados y mapeos externos. Los identificadores institucionales no sustituyen `bank_id`, dispositivo, equipo ni otras identidades internas.
+Mantener adquisición, ingesta y persistencia del núcleo independientes de la disponibilidad institucional. Establecer la conexión mediante una frontera anticorrupción con contratos versionados y mapeos externos. Los identificadores institucionales no sustituyen `bank_id`, dispositivo, equipo ni otras identidades internas.
 
 Cada flujo deberá acordar dirección, fuente de verdad, autorización, minimización, idempotencia, errores y reconciliación antes de implementarse. Reintentos y pendientes serán acotados; la indisponibilidad externa queda aislada y visible. Una cola/outbox es candidata, no mecanismo aprobado. Ningún intercambio puede crear comandos remotos a campo.
 

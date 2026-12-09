@@ -33,10 +33,10 @@ Consulta: **2026-12-07**; ampliación a pedido del responsable: **2026-12-08**. 
 | Frente | Colección encontrada | Estado de decisión |
 |---|---|---|
 | PostgreSQL | `supabase/agent-skills`, `neondatabase/postgres-skills`, `microsoft/postgres-skills`, `gburd/postgres-agent-skills` | Evaluar una al iniciar el esquema físico; licencias y neutralidad de proveedor deben revisarse. PostgreSQL está decidido; ninguna skill está aprobada. |
-| Django/DRF | `wsvincent/django-skills`, `jeffallan/claude-skills` (`django-expert`) | Django está decidido (`DEC-028`); elegir una colección al iniciar el backend. Licencia y calidad deben revisarse antes de instalar. |
+| Django/DRF | `wsvincent/django-skills` (MIT), `jeffallan/claude-skills` (`django-expert`), `SufficientDaikon/archon` | Django está decidido (`DEC-028`); elegir al construir el backend. Licencia y calidad se revisan antes de instalar. |
 | ESP32/Modbus | `esmail-sarhadi/esp32-agent-skills`, `JasonYANG170/esp-dev-skill` | Solo si se autoriza trabajo de firmware. Tratar como no confiables hasta revisión. |
 | FV/pvlib | Proyectos de cálculo solar encontrados, no una skill autoritativa de pvlib | **No adoptar** una skill de terceros como autoridad científica; escribir la propia desde pvlib y el protocolo del proyecto. |
-| MQTT | Ninguna skill autoritativa encontrada | Escribir la propia desde OASIS MQTT y Mosquitto, ya investigados. |
+| MQTT | `mosquitto` de `magnus919/agent-skills` (MIT); `mqtt-iot` de `housegarofalo` | Evaluar al desplegar el broker; escribir la propia para el contrato de datos desde OASIS MQTT y Mosquitto. |
 
 ## Selección por etapas
 
@@ -89,6 +89,24 @@ Decisión del responsable (2026-12-08): estas skills son para agentes que no ten
 | `agent-repository-safety` | Permisos, secretos, datos públicos | Es guía: nunca el único control de seguridad. |
 
 Estas skills **no se escriben todavía**: crear una sin trigger real y experiencia probada produciría instrucciones vacías. Su puerta es la sección siguiente.
+
+### E. Skills por contrato (implementación)
+
+Mapeo entre cada contrato de `docs/contratos/` y las skills útiles para implementarlo. Una skill listada no está instalada: la columna Estado dice cuándo evaluarla.
+
+**Obligatorio:** antes de implementar un contrato, el agente DEBE cargar la skill de su fila y declararlo en el handoff o PR. Si aplican dos filas, carga ambas. Si no hay skill disponible, lo reporta y espera.
+
+| Contrato | Qué se implementa | Skill o colección candidata | Licencia | Estado |
+|---|---|---|---|---|
+| 00 · Semántica base | Esquemas JSON, unidades, ausencia, calidad y versionado | `api-contract-sentinel` (`jovd83`); `codebase-design` (ya instalada) | Sin verificar / MIT | Evaluar al fijar el esquema |
+| 01 · Telemetría y eventos | Sobre, ventanas, heartbeat y fixtures de validación | `pytest-skill` (`LambdaTest/agent-skills`); `domain-modeling` (`mattpocock/skills`, MIT) | MIT | Al escribir las pruebas |
+| 02 · MQTT/Mosquitto | Broker, ACL, TLS, colas, persistencia y backup | `mosquitto` (`magnus919/agent-skills`) | MIT | Evaluar al desplegar el broker |
+| 03 · Disponibilidad y frescura | Reglas de frescura, estados y proyecciones | `codebase-design`; skill propia `mqtt-ingestion-operations` | MIT | Escribir la propia con experiencia real |
+| 04 · API de lectura | DRF, serializers, permisos, OpenAPI, paginación | `django-skills` (`wsvincent`, MIT); `api-contract-test` (`Mohammad-Albaba`, MIT); `drift-testing` (`pactflow`, MIT) | MIT | Adoptar al construir la API |
+| 05 · Revisión integral | Revisión independiente, coherencia y enlaces | `judgment-day` (harness); `code-review` (`mattpocock`, MIT); `improve-codebase-architecture`; `deslop` | MIT | Ya disponible |
+| Transversal | Datasheets y documentación | `pdf` (instalada); `cognitive-doc-design` (harness) | Apache 2.0 | Instalada |
+
+No instalar una skill por contrato sin revisar su `SKILL.md`, scripts y dependencias. Las skills orientan; los contratos y las pruebas verifican.
 
 ## Regla de no duplicación
 

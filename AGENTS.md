@@ -101,17 +101,20 @@ Si una tarea no puede completarse, reportá **por qué, qué intentaste y qué f
 Al delegar:
 
 - definí objetivo, alcance y superficies de edición permitidas;
+- incluí las skills aplicables con nombre y ruta: el subagente DEBE cargarlas antes de trabajar (`context/skills/README.md` §E);
 - entregá contexto por referencia, no por resumen ambiguo;
 - exigí que el subagente lea la especificación hasta `## Log`;
 - revisá su evidencia y no aceptes autoaprobaciones.
 
-Un subagente no hereda permisos que el padre no tenga.
+Un subagente no hereda permisos que el padre no tenga. Tampoco hereda sus skills: el handoff debe nombrarlas y el subagente debe declarar cuáles cargó.
 
 ## 10. Guardrails y skills
 
 Los controles exigibles, sus puntos de aplicación y su estado se mantienen en `context/GUARDRAILS.md`. Una regla escrita aquí no equivale a un control habilitado.
 
 Las skills son experiencia orientativa bajo demanda, **no guardrails**. Consultá `context/skills/README.md`; cargá una skill solo cuando su trigger aplique.
+
+**Carga obligatoria por contrato:** antes de implementar cualquier contrato (`context/docs/contratos/00`–`05`), cargá la skill que `context/skills/README.md` §E asigne a ese contrato. Declarala en el handoff o en el PR con su nombre y origen. Si no hay skill aplicable o no podés cargarla, reportalo antes de trabajar; no improvises el procedimiento.
 
 No instales colecciones completas: el catálogo distingue lo ya disponible, lo adoptado por etapa y lo que debe escribirse desde experiencia real. Toda skill externa requiere licencia, commit fijado y revisión antes de incorporarse.
 

@@ -17,7 +17,7 @@ Construcción del backend Django con base PostgreSQL/TimescaleDB local y la prim
 - **T3 - done, sin commit - S1:** Migraciones iniciales aplicadas contra la base y prueba con `TestCase` (2 tests OK).
 - **T4 - done, sin commit - S1:** Runner `pytest` + `pytest-django` configurado en `pytest.ini` y `requirements-dev.txt`. Las 2 pruebas pasan con ambos runners.
 - **T5 - done, sin commit - S1:** `deploy/Dockerfile` con imagen fijada por digest y usuario no-root, servicio `api` en `deploy/compose.yaml`. La imagen construye, y `check` y `test` pasan dentro del contenedor.
-- **T6 - pending - S1:** Primera unidad de `M-04` (persistencia) para un worker: modelos de identidad y recepción, migración y pruebas.
+- **T6 - pending - S1:** Primera unidad de `M-04` (persistencia) para un worker: modelos de identidad y recepción, migración y pruebas. Handoff: superficies `src/backend/apps/persistence/`; skills `django` y `pytest-skill`; contratos `00`, `01`, `02`.
 
 ## Log
 

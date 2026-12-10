@@ -20,10 +20,11 @@ Si dos fuentes se contradicen, **reportá el conflicto**. No elijas en silencio 
 ## 2. Ruta de lectura
 
 1. Este archivo.
-2. `context/docs/README.md` y `context/docs/arquitectura/README.md`.
-3. La tarea en `odd/tasks/fundacion-documental.md` hasta `## Log`.
-4. Contratos, preguntas abiertas y evidencia enlazada que afecten la tarea.
-5. Código y pruebas, solo cuando existan y correspondan.
+2. `context/docs/estado-actual.md`: página única de estado.
+3. `context/docs/README.md` y `context/docs/arquitectura/README.md`.
+4. La tarea en `odd/tasks/fundacion-documental.md` hasta `## Log`.
+5. Contratos, preguntas abiertas y evidencia enlazada que afecten la tarea.
+6. Código y pruebas, solo cuando existan y correspondan.
 
 Para trabajo delegado, el handoff DEBE indicar documento, tarea y specs: `Spec: odd/tasks/<feature>.md, T<n>, S<n>`.
 
@@ -59,6 +60,7 @@ El ciclo completo está en `context/docs/06-flujo-de-agentes.md`. En resumen:
 - La presentación visual está diferida; no la adelantes como requisito del núcleo.
 - La lectura anónima de Firebase fue observada: es un hallazgo de seguridad pendiente. No publiques datos sensibles.
 - Ocho bancos es el caso inicial, no un límite rígido.
+- El stack TypeScript del video de referencia (Node, Hono, Drizzle, Better Auth, Zustand) **no se adopta**: el backend es Django/DRF (`DEC-028`) y el frontend es React/TypeScript/Vite (`DEC-031`). Se conserva la idea de fijar el stack en documentos reutilizables.
 
 El detalle y la evidencia están en `context/docs/decisiones/registro-decisiones.md`, `context/docs/arquitectura/README.md` y `context/docs/preguntas-abiertas.md`.
 

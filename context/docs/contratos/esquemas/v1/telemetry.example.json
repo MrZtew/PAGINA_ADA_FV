@@ -1,0 +1,45 @@
+{
+  "contract_version": "1.0",
+  "message_type": "telemetry",
+  "bank_ref": "BANCO_1",
+  "device_ref": "esp32-c5-sintetico",
+  "boot_id": "b7f1c3a9",
+  "sequence": 42,
+  "observed_start_at": "2026-12-09T00:00:00Z",
+  "observed_end_at": "2026-12-09T00:00:05Z",
+  "sent_at": "2026-12-09T00:00:06Z",
+  "received_at": "2026-12-09T00:00:07Z",
+  "schema_version": 1,
+  "profile_version": "sintetico@1",
+  "config_version": "1",
+  "aggregation": {"method": "instant", "sample_count": 1, "coverage": 1.0},
+  "measurements": [
+    {
+      "variable_code": "PV1_V",
+      "value": 119.9,
+      "unit": "V",
+      "boundary": "DC",
+      "quality": {"method": "measured", "validity": "valid", "consolidation": "provisional", "nature": "simulated"},
+      "raw_ref": "firebase/vivo/BANCO_1#PV1_V"
+    },
+    {
+      "variable_code": "IBAT",
+      "value": -14.6,
+      "unit": "A",
+      "boundary": "DC",
+      "quality": {"method": "measured", "validity": "unknown", "consolidation": "provisional", "nature": "simulated"},
+      "raw_ref": "firebase/vivo/BANCO_1#Ibat"
+    },
+    {
+      "variable_code": "TBAT",
+      "value": null,
+      "null_reason": "unknown",
+      "unit": "degC",
+      "boundary": "OTHER",
+      "quality": {"method": "measured", "validity": "unknown", "nature": "simulated"},
+      "raw_ref": "firebase/vivo/BANCO_1#Tbat"
+    }
+  ],
+  "producer_health": {"modbus_ok": 1, "modbus_fail": 0},
+  "extensions": {"srne": {"Estado": 5, "Carga": 1}}
+}

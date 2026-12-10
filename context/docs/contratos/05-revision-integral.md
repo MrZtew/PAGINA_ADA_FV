@@ -90,6 +90,8 @@ Comprobar directamente que todos los artefactos mantienen, como mínimo:
 - Presentación visual e indicador público diferidos; conservar los datos necesarios no equivale a aprobar una UI.
 - Frameworks, topologías y despliegues no mencionados como decididos sin una DEC explícita.
 - DEC-012 y DEC-019: la base propia conserva canónicos y resúmenes; el crudo de largo plazo pertenece a la base institucional vía API y los datasheets oficiales se incorporarán luego vía carga de PDFs. Verificar si existen documentación o acceso y, si no, **avisar como limitación/recordatorio**, sin inventar contrato, credenciales, registros ni datos.
+- Los esquemas de mensaje en `docs/contratos/esquemas/` validan con JSON Schema, y cada ejemplo pasa la validación.
+- El vocabulario por perfil (`variable_code`, `unit`, enums del equipo, signos, `boot_id`/`sequence`) se reporta como abierto; ningún documento lo presenta como cerrado.
 
 **Evidencia:** citas cruzadas de cada afirmación y de cualquier variante contradictoria en `docs/`, AGENTS y GUARDRAILS.
 

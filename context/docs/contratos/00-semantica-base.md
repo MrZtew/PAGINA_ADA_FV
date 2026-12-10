@@ -195,7 +195,7 @@ Este contrato NO decide:
 - topics, QoS, retained, LWT, ACL o TLS;
 - umbrales de frescura, retención o disponibilidad;
 - muestreo fijo/adaptativo;
-- edición, licencia y configuración de TimescaleDB;
+- configuración de TimescaleDB (la edición Community/TSL quedó aceptada por `DEC-027`);
 - topología eléctrica de los bancos.
 
 ## 13. Insumos para aprobar la versión 1.0

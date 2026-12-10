@@ -2,6 +2,8 @@
 
 La documentación se organiza por evidencia y decisiones. No se organiza por componentes de software que todavía no existen.
 
+**Si solo tenés un minuto:** leé [estado-actual.md](estado-actual.md). Resúme qué está decidido y qué falta.
+
 ## Entrada principal: arquitectura
 
 **[Mapa de arquitectura segmentada](arquitectura/README.md):** cuatro capas y cuatro pilares transversales, con estado por capacidad, evidencia y bloqueos. Las capas 1 y 2 tienen base común y componentes decididos, pero no están completas. Las capas 3 y 4 permanecen en planificación.

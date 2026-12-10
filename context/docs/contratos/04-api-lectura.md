@@ -93,7 +93,7 @@ Los códigos estables forman parte del contrato; el texto puede variar.
 
 ## 8. No decisiones
 
-Framework, autenticación, OpenAPI final, nombres de rutas, paginación exacta, límites de tasa, campos públicos, indicador de disponibilidad, caché y autorización concreta. (El framework ya no está en duda: Django/DRF por `DEC-028`.)
+Autenticación, OpenAPI final, nombres de rutas, paginación exacta, límites de tasa, campos públicos, indicador de disponibilidad, caché y autorización concreta. El framework está decidido: Django/DRF por `DEC-028`.
 
 ## 9. Verificación futura
 

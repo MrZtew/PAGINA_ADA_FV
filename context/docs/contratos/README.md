@@ -19,6 +19,7 @@
 | [03 · Disponibilidad y frescura](03-disponibilidad.md) | Facetas de comunicación, operación y energía; umbrales abiertos. | **Aprobado en línea base (DEC-024)**; umbrales y `G-4` abiertos |
 | [04 · API de lectura](04-api-lectura.md) | Consultas, permisos, paginación, errores y sobre de respuesta. | **Aprobado en línea base (DEC-023, DEC-024)**; `Q-021`/`Q-022` abiertos |
 | [05 · Revisión integral](05-revision-integral.md) | Criterios y procedimiento de revisión independiente de coherencia y seguridad. | **Contrato de revisión vigente (0.1)** |
+| [Esquemas de mensaje](esquemas/README.md) | Sobre canónico v1.0 en JSON Schema y ejemplo sintético. | **Propuesto**; vocabulario por perfiles abierto |
 
 ## Reglas de propiedad y revisión
 

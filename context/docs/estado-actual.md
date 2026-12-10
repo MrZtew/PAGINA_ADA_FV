@@ -10,7 +10,7 @@
 | Licencia | Dominio público, Unlicense (`DEC-025`) |
 | Aprobadores | Los 2 responsables, por instrucción explícita (`DEC-026`) |
 | Backend | Django + DRF (`DEC-028`) |
-| Frontend | React + TypeScript + Vite, ECharts, Three.js/R3F (`DEC-031`) |
+| Frontend | React + TypeScript + Vite, ECharts, Three.js/R3F (`DEC-031`); Tailwind + shadcn/ui (`DEC-037`) |
 | Tareas asíncronas | Celery + Redis (`DEC-032`) |
 | Base de datos | PostgreSQL + TimescaleDB Community, TSL aceptada (`DEC-001`, `DEC-009`, `DEC-027`) |
 | Broker | Mosquitto (`DEC-002`) |

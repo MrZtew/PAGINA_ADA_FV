@@ -72,7 +72,7 @@
       "additionalProperties": false,
       "required": ["variable_code", "unit", "quality"],
       "properties": {
-        "variable_code": {"type": "string", "pattern": "^[A-Z][A-Z0-9_]{1,63}$"},
+        "variable_code": {"type": "string", "pattern": "^[a-z][a-z0-9_]{1,63}$"},
         "value": {"type": ["number", "null"]},
         "null_reason": {"enum": ["absent", "not_applicable", "unknown", "invalid"]},
         "unit": {"type": "string", "minLength": 1, "maxLength": 16},

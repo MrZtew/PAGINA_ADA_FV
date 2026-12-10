@@ -15,7 +15,7 @@
   "aggregation": {"method": "instant", "sample_count": 1, "coverage": 1.0},
   "measurements": [
     {
-      "variable_code": "PV1_V",
+      "variable_code": "pv1_v",
       "value": 119.9,
       "unit": "V",
       "boundary": "DC",
@@ -23,7 +23,7 @@
       "raw_ref": "firebase/vivo/BANCO_1#PV1_V"
     },
     {
-      "variable_code": "IBAT",
+      "variable_code": "bat_a",
       "value": -14.6,
       "unit": "A",
       "boundary": "DC",
@@ -31,7 +31,7 @@
       "raw_ref": "firebase/vivo/BANCO_1#Ibat"
     },
     {
-      "variable_code": "TBAT",
+      "variable_code": "bat_temp_c",
       "value": null,
       "null_reason": "unknown",
       "unit": "degC",

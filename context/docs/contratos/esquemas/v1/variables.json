@@ -1,0 +1,409 @@
+{
+  "version": "1.0",
+  "source": "Firebase /vivo/BANCO_1, muestra del 2026-12-08 (60 claves)",
+  "unit_status": "hipotesis por sufijo; ninguna unidad esta aprobada",
+  "metadata": [
+    {
+      "source_key": "banco_id",
+      "role": "metadata"
+    },
+    {
+      "source_key": "timestamp",
+      "role": "metadata"
+    }
+  ],
+  "variables": [
+    {
+      "code": "ac_out_w",
+      "source_keys": [
+        "ac_out_w"
+      ],
+      "unit_hint": [
+        "W"
+      ],
+      "unit_status": "hipotesis-por-sufijo-no-aprobada",
+      "notes": [
+        "Parece derivado de Load_P"
+      ]
+    },
+    {
+      "code": "bat_a",
+      "source_keys": [
+        "Ibat",
+        "bat_a"
+      ],
+      "unit_hint": [
+        "A"
+      ],
+      "unit_status": "hipotesis-por-sufijo-no-aprobada",
+      "notes": [
+        "Signo no documentado; no inferir carga/descarga"
+      ]
+    },
+    {
+      "code": "bat_out_w",
+      "source_keys": [
+        "bat_out_w"
+      ],
+      "unit_hint": [
+        "W"
+      ],
+      "unit_status": "hipotesis-por-sufijo-no-aprobada",
+      "notes": [
+        "Magnitud observada ≈ abs(Vbat×Ibat); no indica dirección"
+      ]
+    },
+    {
+      "code": "bat_soc",
+      "source_keys": [
+        "SOC",
+        "bat_soc"
+      ],
+      "unit_hint": [
+        "%"
+      ],
+      "unit_status": "hipotesis-por-sufijo-no-aprobada",
+      "notes": []
+    },
+    {
+      "code": "bat_temp_c",
+      "source_keys": [
+        "Tbat",
+        "bat_temp_c"
+      ],
+      "unit_hint": [
+        "°C"
+      ],
+      "unit_status": "hipotesis-por-sufijo-no-aprobada",
+      "notes": [
+        "Cero ambiguo; no interpretar como 0 °C"
+      ]
+    },
+    {
+      "code": "bat_v",
+      "source_keys": [
+        "Vbat",
+        "bat_v"
+      ],
+      "unit_hint": [
+        "V"
+      ],
+      "unit_status": "hipotesis-por-sufijo-no-aprobada",
+      "notes": []
+    },
+    {
+      "code": "charge_state",
+      "source_keys": [
+        "Carga",
+        "charge_state"
+      ],
+      "unit_hint": [],
+      "unit_status": "hipotesis-por-sufijo-no-aprobada",
+      "notes": [
+        "Enum sin diccionario"
+      ]
+    },
+    {
+      "code": "charge_w",
+      "source_keys": [
+        "Chg_P",
+        "charge_w"
+      ],
+      "unit_hint": [
+        "W"
+      ],
+      "unit_status": "hipotesis-por-sufijo-no-aprobada",
+      "notes": [
+        "Campo sin diccionario"
+      ]
+    },
+    {
+      "code": "grid_a",
+      "source_keys": [
+        "Grid_I",
+        "grid_a"
+      ],
+      "unit_hint": [
+        "A"
+      ],
+      "unit_status": "hipotesis-por-sufijo-no-aprobada",
+      "notes": [
+        "Cero ambiguo en operación off-grid"
+      ]
+    },
+    {
+      "code": "grid_hz",
+      "source_keys": [
+        "Grid_Hz",
+        "grid_hz"
+      ],
+      "unit_hint": [
+        "Hz"
+      ],
+      "unit_status": "hipotesis-por-sufijo-no-aprobada",
+      "notes": [
+        "Cero ambiguo en operación off-grid"
+      ]
+    },
+    {
+      "code": "grid_v",
+      "source_keys": [
+        "Grid_V",
+        "grid_v"
+      ],
+      "unit_hint": [
+        "V"
+      ],
+      "unit_status": "hipotesis-por-sufijo-no-aprobada",
+      "notes": [
+        "Cero ambiguo en operación off-grid"
+      ]
+    },
+    {
+      "code": "inv_a",
+      "source_keys": [
+        "Inv_I",
+        "inv_a"
+      ],
+      "unit_hint": [
+        "A"
+      ],
+      "unit_status": "hipotesis-por-sufijo-no-aprobada",
+      "notes": []
+    },
+    {
+      "code": "inv_hz",
+      "source_keys": [
+        "Inv_Hz",
+        "inv_hz"
+      ],
+      "unit_hint": [
+        "Hz"
+      ],
+      "unit_status": "hipotesis-por-sufijo-no-aprobada",
+      "notes": []
+    },
+    {
+      "code": "inv_v",
+      "source_keys": [
+        "Inv_V",
+        "inv_v"
+      ],
+      "unit_hint": [
+        "V"
+      ],
+      "unit_status": "hipotesis-por-sufijo-no-aprobada",
+      "notes": []
+    },
+    {
+      "code": "load_a",
+      "source_keys": [
+        "Load_I",
+        "load_a"
+      ],
+      "unit_hint": [
+        "A"
+      ],
+      "unit_status": "hipotesis-por-sufijo-no-aprobada",
+      "notes": []
+    },
+    {
+      "code": "load_kwh_today",
+      "source_keys": [
+        "Load_hoy",
+        "load_kwh_today"
+      ],
+      "unit_hint": [
+        "kWh"
+      ],
+      "unit_status": "hipotesis-por-sufijo-no-aprobada",
+      "notes": []
+    },
+    {
+      "code": "load_pct",
+      "source_keys": [
+        "Load_Pct"
+      ],
+      "unit_hint": [
+        "%"
+      ],
+      "unit_status": "hipotesis-por-sufijo-no-aprobada",
+      "notes": []
+    },
+    {
+      "code": "load_pf",
+      "source_keys": [
+        "Load_PF",
+        "load_pf"
+      ],
+      "unit_hint": [
+        "ratio"
+      ],
+      "unit_status": "hipotesis-por-sufijo-no-aprobada",
+      "notes": [
+        "Inconsistente con Load_P/Load_VA; no usar como factor de potencia"
+      ]
+    },
+    {
+      "code": "load_va",
+      "source_keys": [
+        "Load_VA",
+        "load_va"
+      ],
+      "unit_hint": [],
+      "unit_status": "hipotesis-por-sufijo-no-aprobada",
+      "notes": []
+    },
+    {
+      "code": "load_w",
+      "source_keys": [
+        "Load_P",
+        "load_w"
+      ],
+      "unit_hint": [
+        "W"
+      ],
+      "unit_status": "hipotesis-por-sufijo-no-aprobada",
+      "notes": []
+    },
+    {
+      "code": "machine_state",
+      "source_keys": [
+        "Estado",
+        "machine_state"
+      ],
+      "unit_hint": [],
+      "unit_status": "hipotesis-por-sufijo-no-aprobada",
+      "notes": [
+        "Enum sin diccionario"
+      ]
+    },
+    {
+      "code": "pv1_a",
+      "source_keys": [
+        "PV1_I",
+        "pv1_a"
+      ],
+      "unit_hint": [
+        "A"
+      ],
+      "unit_status": "hipotesis-por-sufijo-no-aprobada",
+      "notes": []
+    },
+    {
+      "code": "pv1_v",
+      "source_keys": [
+        "PV1_V",
+        "pv1_v"
+      ],
+      "unit_hint": [
+        "V"
+      ],
+      "unit_status": "hipotesis-por-sufijo-no-aprobada",
+      "notes": []
+    },
+    {
+      "code": "pv1_w",
+      "source_keys": [
+        "PV1_P",
+        "pv1_w"
+      ],
+      "unit_hint": [
+        "W"
+      ],
+      "unit_status": "hipotesis-por-sufijo-no-aprobada",
+      "notes": []
+    },
+    {
+      "code": "pv2_v",
+      "source_keys": [
+        "PV2_V"
+      ],
+      "unit_hint": [
+        "V"
+      ],
+      "unit_status": "hipotesis-por-sufijo-no-aprobada",
+      "notes": [
+        "Sin alias snake_case"
+      ]
+    },
+    {
+      "code": "pv_kwh_today",
+      "source_keys": [
+        "PV_hoy",
+        "pv_kwh_today"
+      ],
+      "unit_hint": [
+        "kWh"
+      ],
+      "unit_status": "hipotesis-por-sufijo-no-aprobada",
+      "notes": [
+        "Contador diario; zona de reinicio desconocida"
+      ]
+    },
+    {
+      "code": "pv_w",
+      "source_keys": [
+        "PV_P",
+        "pv_w"
+      ],
+      "unit_hint": [
+        "W"
+      ],
+      "unit_status": "hipotesis-por-sufijo-no-aprobada",
+      "notes": [
+        "Parece derivado de PV_P"
+      ]
+    },
+    {
+      "code": "t_amb_c",
+      "source_keys": [
+        "T_Amb",
+        "t_amb_c"
+      ],
+      "unit_hint": [
+        "°C"
+      ],
+      "unit_status": "hipotesis-por-sufijo-no-aprobada",
+      "notes": [
+        "Temperatura ambiente declarada"
+      ]
+    },
+    {
+      "code": "t_dcac_c",
+      "source_keys": [
+        "T_DCAC",
+        "t_dcac_c"
+      ],
+      "unit_hint": [
+        "°C"
+      ],
+      "unit_status": "hipotesis-por-sufijo-no-aprobada",
+      "notes": []
+    },
+    {
+      "code": "t_dcdc_c",
+      "source_keys": [
+        "T_DCDC",
+        "t_dcdc_c"
+      ],
+      "unit_hint": [
+        "°C"
+      ],
+      "unit_status": "hipotesis-por-sufijo-no-aprobada",
+      "notes": []
+    },
+    {
+      "code": "t_trafo_c",
+      "source_keys": [
+        "T_Trafo",
+        "t_trafo_c"
+      ],
+      "unit_hint": [
+        "°C"
+      ],
+      "unit_status": "hipotesis-por-sufijo-no-aprobada",
+      "notes": []
+    }
+  ]
+}

@@ -15,6 +15,9 @@ Construcción del backend Django con base PostgreSQL/TimescaleDB local y la prim
 - **T1 - done, sin commit - S1, S3:** Base local en `deploy/compose.yaml` y conexión verificada. `adafv-db-1` healthy con `timescale/timescaledb:2.32.2-pg17` fijada por digest.
 - **T2 - done, sin commit - S1, S5:** App `identity` con `/health` y prueba sin base (`SimpleTestCase`).
 - **T3 - done, sin commit - S1:** Migraciones iniciales aplicadas contra la base y prueba con `TestCase` (2 tests OK).
+- **T4 - done, sin commit - S1:** Runner `pytest` + `pytest-django` configurado en `pytest.ini` y `requirements-dev.txt`. Las 2 pruebas pasan con ambos runners.
+- **T5 - done, sin commit - S1:** `deploy/Dockerfile` con imagen fijada por digest y usuario no-root, servicio `api` en `deploy/compose.yaml`. La imagen construye, y `check` y `test` pasan dentro del contenedor.
+- **T6 - pending - S1:** Primera unidad de `M-04` (persistencia) para un worker: modelos de identidad y recepción, migración y pruebas.
 
 ## Log
 

@@ -7,14 +7,36 @@ on:
 jobs:
   backend:
     runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: timescale/timescaledb:2.32.2-pg17@sha256:844aeb5302947ea03687b2d36e385632095b1aaf5c13ecea5380b25856ea33bc
+        env:
+          POSTGRES_DB: adafv
+          POSTGRES_USER: adafv
+          POSTGRES_PASSWORD: adafv-ci
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U adafv -d adafv"
+          --health-interval 5s
+          --health-timeout 3s
+          --health-retries 10
+    env:
+      POSTGRES_HOST: 127.0.0.1
+      POSTGRES_DB: adafv
+      POSTGRES_USER: adafv
+      POSTGRES_PASSWORD: adafv-ci
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: "3.13"
       - name: Install pinned dependencies
-        run: python -m pip install -r src/backend/requirements.txt
+        run: python -m pip install -r src/backend/requirements.txt -r src/backend/requirements-dev.txt
       - name: Django system check
         run: python src/backend/manage.py check
       - name: Django tests
         run: python src/backend/manage.py test
+      - name: Pytest
+        working-directory: src/backend
+        run: python -m pytest

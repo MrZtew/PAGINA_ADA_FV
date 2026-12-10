@@ -20,7 +20,7 @@ Aulas Sostenibles se plantea como una plataforma IoT. Su objetivo es monitorizar
 
 ## Fuentes iniciales
 
-El punto de partida fue [Plan de desarrollo - Aulas Sostenibles.pdf](Plan%20de%20desarrollo%20-%20Aulas%20Sostenibles.pdf), de 15 páginas. El propio documento se define como una síntesis de propuestas, no como una especificación aprobada ni una validación experimental.
+El punto de partida fue [Plan de desarrollo - Aulas Sostenibles.pdf](context/docs/fuentes/Plan%20de%20desarrollo%20-%20Aulas%20Sostenibles.pdf), de 15 páginas. El propio documento se define como una síntesis de propuestas, no como una especificación aprobada ni una validación experimental.
 
 Después se recibió un relevamiento de 25 respuestas y se inspeccionó de forma acotada Firebase Realtime Database. La ruta provisional usa HiveMQ como placeholder. **PostgreSQL y Mosquitto son decisiones aprobadas para el destino, todavía no implementados.** **TimescaleDB fue adoptado por DEC-009**, con edición Community/TSL aceptada (`DEC-027`). El muestreo objetivo es de 5 s por medición (`DEC-010`), con retención y capacidad por definir. La lectura anónima habilitada en Firebase quedó registrada como hallazgo de seguridad pendiente.
 

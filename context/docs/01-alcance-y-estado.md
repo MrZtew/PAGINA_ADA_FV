@@ -18,7 +18,7 @@
 | PostgreSQL, Mosquitto y TimescaleDB | **Destino aprobado, no implementado** | PostgreSQL (DEC-001), Mosquitto (DEC-002) y TimescaleDB (DEC-009). La edición TSL está aceptada (DEC-027). |
 | Datos crudos institucionales | **Frontera declarada; API no disponible** | Nuestra base conserva canónicos y resúmenes. La Universidad conserva el crudo de largo plazo y lo expone por API (DEC-012). Sin documentación ni acceso todavía. |
 | Datos de bancos, Modbus y meteorología | **Pendientes** | No se aportaron registros, series, datasheets ni respuestas de API. |
-| Repositorio Git y código | **No existentes en `ada_fv`** | Esta etapa no los crea. |
+| Repositorio Git y código | **Existentes en el repositorio privado** | Esqueleto Django creado el 2026-12-08; sin aplicación ejecutable. |
 
 ## Alcance documental actual
 

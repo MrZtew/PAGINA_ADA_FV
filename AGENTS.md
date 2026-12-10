@@ -9,7 +9,7 @@ Este archivo enruta cómo leer, trabajar, verificar y reportar en el proyecto. N
 Ante conflicto, prevalece este orden:
 
 1. Instrucción explícita del responsable humano actual.
-2. `odd/tasks/fundacion-documental.md`, especificaciones `S#` vigentes.
+2. `odd/tasks/`, especificaciones `S#` vigentes.
 3. Decisiones aprobadas en `context/docs/decisiones/registro-decisiones.md`.
 4. Contratos aprobados en `context/docs/contratos/`.
 5. Arquitectura y dominio documentados en `context/docs/`.
@@ -22,7 +22,7 @@ Si dos fuentes se contradicen, **reportá el conflicto**. No elijas en silencio 
 1. Este archivo.
 2. `context/docs/estado-actual.md`: página única de estado.
 3. `context/docs/README.md` y `context/docs/arquitectura/README.md`.
-4. La tarea en `odd/tasks/fundacion-documental.md` hasta `## Log`.
+4. La tarea vigente en `odd/tasks/` hasta `## Log` (`nucleo-inicial.md` para construcción).
 5. Contratos, preguntas abiertas y evidencia enlazada que afecten la tarea.
 6. Código y pruebas, solo cuando existan y correspondan.
 

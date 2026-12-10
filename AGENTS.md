@@ -35,6 +35,8 @@ Documentá lo propuesto como propuesto. Nunca presentes un diseño, un contrato 
 
 ## 4. Ciclo de trabajo
 
+El ciclo completo está en `context/docs/06-flujo-de-agentes.md`. En resumen:
+
 1. **Autorizar:** distinguí consulta, propuesta y cambio autorizado. Si la intención de cambio es ambigua, preguntá una vez.
 2. **Explorar:** leé solo lo necesario antes de proponer.
 3. **Resolver:** las decisiones humanas se preguntan; las técnicas verificables se investigan.

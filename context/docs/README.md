@@ -24,6 +24,8 @@ La documentación se organiza por evidencia y decisiones. No se organiza por com
 | [Mapa de arquitectura](arquitectura/README.md) | Fuentes, mensajería/almacenamiento, análisis, consumo y controles transversales | Segmentado; sin implementación objetivo y con bloqueos abiertos |
 | [Forma de tabla: ancha vs estrecha](arquitectura/09-forma-de-tabla-comparacion.md) | Comparación de modelos físicos con peso medido/estimado, operaciones y criterios | Propuesta; decisión abierta |
 | [Entorno Docker (propuesta 0.1)](arquitectura/10-entorno-docker.md) | Topología de contenedores, digests `@sha256`, TSL, redes, secretos y límites | Propuesta para agentes; despliegue pendiente (`Q-015`) |
+| [Ventana de datos y consumo histórico](arquitectura/11-ventana-de-datos-y-consumo-historico.md) | Tres temperaturas de datos y uso de la API institucional | Propuesta; depende de `Q-015` y `G-4` |
+| [Flujo de un agente desplegado](06-flujo-de-agentes.md) | Etapas, reglas, paradas y evidencia mínima | Propuesto y vinculante para agentes |
 | [Declaración de intenciones](00-declaracion-de-intenciones.md) | Propósito, límites y estados normativos | Marco vigente |
 | [Alcance y estado actual](01-alcance-y-estado.md) | Qué existe y qué queda fuera | Inicial |
 | [Inventario de evidencia](02-inventario-evidencia.md) | Trazabilidad del PDF y sus figuras | Inicial |

@@ -32,7 +32,7 @@
 | Q-019 | ¿Qué autenticidad e integridad de aplicación exigen los mensajes además del transporte TLS y la identidad autenticada? | **Resuelta para v1 por DEC-022 (cierra G-6 en texto):** TLS + credencial única por dispositivo + ACL identidad-tema + `payload_sha256` + `boot_id`/`sequence`; firma/HMAC por mensaje diferida con riesgo residual asumido (SEC-010) |
 | Q-020 | ¿Qué modo de seguridad WiFi, administración de claves y reglas de acceso a la LAN universitaria usan los AP y los ESP32? | Modo de autenticación, custodia de claves, comportamiento ante AP no reconocido y matriz origen-destino-acción (SEC-005, SEC-006) |
 | Q-021 | ¿Qué límites de tasa, tamaño y abuso tendrán broker, ingesta y API? | Valores, qué se limita por identidad o IP, backpressure, respuesta ante exceso y evidencia de pruebas (SEC-011, RNF-FIA-03) |
-| Q-022 | ¿Qué modelo de autorización y roles por recurso regirá la API y la integración? | Roles, permisos por banco/campo, autorización en servidor, pruebas permitido/denegado y sin filtración de existencia (SEC-013) |
+| Q-022 | ¿Qué modelo de autorización y roles por recurso regirá la API y la integración? | **Acotada por `DEC-033`:** anónimo solo `/health`; usuario autenticado lee agregados continuos; experto lee todo, analiza y configura; administrador gestiona desde Django admin. Crudos: API institucional para histórico y buffer local acotado para cálculos. Faltan el mecanismo de autenticación y los valores de cuota (`Q-021`) |
 
 ## P2 — consumo y presentación
 
